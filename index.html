@@ -53,16 +53,10 @@
     }
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
     .gab-logo {
-      width: 72px; height: 52px; border-radius: 11px;
-      background: linear-gradient(180deg, #0b162c, #060d1b);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      padding: 4px 7px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 0 26px rgba(14, 165, 233, 0.2);
+      display: block; flex: 0 0 auto; width: 58px; height: 58px;
+      object-fit: contain; border-radius: 10px;
+      box-shadow: 0 0 22px rgba(14, 165, 233, 0.16);
     }
-    .gab-top { font-weight: 800; font-size: 15px; letter-spacing: 0.14em; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.65); line-height: 1.06; padding-bottom: 2px; }
-    .gab-bot { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 12.5px; }
-    .gab-star { color: var(--gold); text-shadow: 0 0 10px rgba(14, 165, 233, 0.95); }
-    .gab-url { font-size: 7.2px; font-style: italic; color: #cbd5e1; text-align: center; }
 
     .nav { display: flex; gap: 24px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
     .nav a { color: var(--muted); text-decoration: none; position: relative; padding: 6px 0; transition: color 0.25s; }
@@ -382,10 +376,7 @@
       .footer-inner { grid-template-columns: 1fr; }
       .header-inner { padding: 10px 14px; gap: 8px; }
       .brand { gap: 9px; min-width: 0; }
-      .gab-logo { width: 54px; height: 42px; padding: 3px 5px; border-radius: 9px; }
-      .gab-top { font-size: 12px; }
-      .gab-bot { font-size: 10px; }
-      .gab-url { font-size: 5.8px; }
+      .gab-logo { width: 42px; height: 42px; border-radius: 8px; }
       .header-brand-title { font-size: 12px !important; }
       .header-brand-subtitle { font-size: 8px !important; letter-spacing: 0.06em !important; }
       .header-actions { gap: 7px; }
@@ -435,11 +426,7 @@
   <header class="header">
     <div class="header-inner">
       <a class="brand" href="#top">
-        <div class="gab-logo">
-          <div class="gab-top">GAB</div>
-          <div class="gab-bot"><span>B</span><span class="gab-star">★</span><span>NK</span></div>
-          <div class="gab-url">www.gab.world</div>
-        </div>
+        <img class="gab-logo" src="logo/logo.png" alt="Logo GAB Bank" />
         <div>
           <div class="header-brand-title" style="font-weight:800;font-size:15px;letter-spacing:.08em;">GAB TRADING</div>
           <div class="header-brand-subtitle" style="font-size:10.5px;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;">Official Flagship • Đoàn Việt Tiến</div>
@@ -879,11 +866,7 @@
     <div class="footer-inner">
       <div>
         <div class="brand" style="margin-bottom:12px;">
-          <div class="gab-logo">
-            <div class="gab-top">GAB</div>
-            <div class="gab-bot"><span>B</span><span class="gab-star">★</span><span>NK</span></div>
-            <div class="gab-url">www.gab.world</div>
-          </div>
+          <img class="gab-logo" src="logo/logo.png" alt="Logo GAB Bank" />
           <div>
             <div style="font-weight:800;font-size:15px;letter-spacing:.08em;">GAB TRADING</div>
             <div style="font-size:10.5px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;">Global Achievement Trading</div>
