@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAB Trading Flagship — Họa Sĩ Đoàn Việt Tiến | Official Art & Record Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040812;
+      --bg-2: #091224;
+      --card: rgba(13, 24, 46, 0.78);
+      --gold: #e5be57;
+      --gold-hi: #ffea9f;
+      --gold-border: rgba(229, 190, 87, 0.36);
+      --blue: #0ea5e9;
+      --cyan: #38bdf8;
+      --text: #f5f8ff;
+      --muted: #98adc9;
+      --line: rgba(255, 255, 255, 0.09);
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(1100px 620px at 85% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
+        radial-gradient(900px 580px at 10% 5%, rgba(229, 190, 87, 0.18), transparent 58%),
+        radial-gradient(700px 500px at 50% 90%, rgba(14, 165, 233, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Gold Canvas */
+    #gold-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+    /* Top Header */
+    .header {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(20px) saturate(150%);
+      background: rgba(4, 8, 18, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1400px; margin: 0 auto; padding: 12px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .gab-logo {
+      width: 72px; height: 52px; border-radius: 11px;
+      background: linear-gradient(180deg, #0b162c, #060d1b);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 4px 7px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 0 26px rgba(14, 165, 233, 0.2);
+    }
+    .gab-top { font-weight: 800; font-size: 15px; letter-spacing: 0.14em; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.65); line-height: 1.06; padding-bottom: 2px; }
+    .gab-bot { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 12.5px; }
+    .gab-star { color: var(--gold); text-shadow: 0 0 10px rgba(14, 165, 233, 0.95); }
+    .gab-url { font-size: 7.2px; font-style: italic; color: #cbd5e1; text-align: center; }
+
+    .nav { display: flex; gap: 24px; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; }
+    .nav a { color: var(--muted); text-decoration: none; position: relative; padding: 6px 0; transition: color 0.25s; }
+    .nav a:hover, .nav a.active { color: #fff; }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.28s ease;
+    }
+    .nav a:hover::after, .nav a.active::after { transform: scaleX(1); }
+
+    .btn {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--line); background: rgba(14, 25, 48, 0.85); color: var(--text);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold) 65%, #c5982e);
+      color: #070d19; border: 0; font-weight: 800;
+      box-shadow: 0 8px 26px rgba(229, 190, 87, 0.28);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #7dd3fc, var(--blue));
+      color: #04101f; border: 0; font-weight: 800;
+      box-shadow: 0 8px 26px rgba(14, 165, 233, 0.28);
+    }
+    .cart-pill {
+      background: #061021; color: var(--gold-hi);
+      font-size: 11px; font-weight: 800; min-width: 22px; height: 22px;
+      border-radius: 999px; display: grid; place-items: center; padding: 0 6px;
+    }
+
+    .container { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 30px 26px 110px; }
+
+    /* Flagship Hero Showcase */
+    .hero {
+      position: relative;
+      display: grid; grid-template-columns: 1.3fr 340px; gap: 34px; align-items: center;
+      background: linear-gradient(135deg, rgba(16, 30, 58, 0.92), rgba(7, 13, 25, 0.97));
+      border: 1px solid var(--gold-border); border-radius: 30px; padding: 36px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      margin-bottom: 34px;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -140px;
+      background: radial-gradient(circle, rgba(229, 190, 87, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-hi); background: rgba(229, 190, 87, 0.12);
+      border: 1px solid var(--gold-border); padding: 7px 15px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4.8vw, 64px); line-height: 1.02; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold-hi), var(--gold), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc { color: var(--muted); font-size: 15px; line-height: 1.72; max-width: 720px; margin-bottom: 22px; }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 620px; margin-bottom: 24px; }
+    .metric {
+      background: rgba(5, 11, 22, 0.78); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .metric-num { font-size: 23px; font-weight: 800; color: var(--gold-hi); }
+    .metric-lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* 3D Tilt Artist Card */
+    .artist-frame {
+      position: relative;
+      background: linear-gradient(160deg, rgba(229, 190, 87, 0.24), rgba(10, 18, 36, 0.96));
+      border: 1px solid var(--gold-border); border-radius: 24px; padding: 16px;
+      text-align: center; transform-style: preserve-3d; transition: transform 0.18s ease-out;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+    }
+    .artist-frame img {
+      width: 100%; aspect-ratio: 1 / 1.06; object-fit: cover; object-position: top center;
+      border-radius: 18px; border: 2px solid var(--gold); display: block; margin-bottom: 14px;
+    }
+    .artist-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--gold-hi); }
+    .artist-sub { font-size: 11.5px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .artist-loc { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Section Headings */
+    .sec-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 20px;
+    }
+    .sec-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.4vw, 42px); color: var(--gold-hi); }
+    .sec-header p { color: var(--muted); font-size: 14px; max-width: 680px; }
+
+    /* Filter & Search Bar */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: rgba(10, 19, 36, 0.78); border: 1px solid var(--line);
+      border-radius: 20px; padding: 12px 16px; margin-bottom: 24px; backdrop-filter: blur(12px);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--line); background: rgba(16, 30, 56, 0.8); color: var(--muted);
+      padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .chip:hover { color: #fff; border-color: var(--gold-border); }
+    .chip.active { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #08101d; border-color: transparent; }
+    .search-input {
+      min-width: 240px; flex: 1 1 260px; max-width: 340px;
+      background: #060d1b; border: 1px solid var(--line); border-radius: 999px;
+      padding: 9px 16px; color: var(--text); font-size: 13px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    /* Artwork Gallery Cards with Glass Sheen & Spotlight */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px; margin-bottom: 48px;
+    }
+    .art-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 30, 56, 0.94), rgba(7, 14, 27, 0.98));
+      border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s, box-shadow 0.28s;
+    }
+    .art-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.25s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 190, 87, 0.22), transparent 55%);
+    }
+    .art-card:hover::before { opacity: 1; }
+    .art-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229, 190, 87, 0.6);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 190, 87, 0.25);
+    }
+
+    .art-stage {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      background: #060b16; cursor: zoom-in; border-bottom: 1px solid var(--line);
+    }
+    .art-stage img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-card:hover .art-stage img { transform: scale(1.07); }
+
+    /* Reverse-glass reflection sweep */
+    .art-stage::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+      transform: translateX(-120%); transition: transform 0.85s ease; pointer-events: none;
+    }
+    .art-card:hover .art-stage::after { transform: translateX(120%); }
+
+    .badge-top-left {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      background: rgba(5, 10, 20, 0.86); backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-border); color: var(--gold-hi);
+      font-size: 10.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+    }
+    .badge-top-right {
+      position: absolute; top: 12px; right: 12px; z-index: 3;
+      background: rgba(14, 165, 233, 0.9); color: #04101f;
+      font-size: 10px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    }
+
+    .art-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .art-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+    .art-spec { font-size: 12.5px; color: var(--muted); line-height: 1.58; }
+    .art-cert {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; color: var(--emerald); margin-top: 8px;
+    }
+    .art-footer {
+      border-top: 1px solid var(--line); padding-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .art-price { font-size: 20px; font-weight: 800; color: var(--gold-hi); }
+    .art-btns { display: flex; gap: 8px; }
+
+    /* Trading Packages */
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
+    .pkg-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .pkg-card:hover { transform: translateY(-4px); border-color: var(--gold-border); }
+    .pkg-card.highlight {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(229, 190, 87, 0.14), rgba(11, 20, 38, 0.96));
+    }
+    .pkg-tag { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; }
+    .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; margin-top: 2px; }
+    .pkg-price { font-size: 22px; font-weight: 800; color: var(--gold-hi); margin: 6px 0 10px; }
+    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--muted); }
+    .pkg-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    /* Cart Drawer */
+    .backdrop { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.76); backdrop-filter: blur(8px); z-index: 90; display: none; }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(440px, 100vw); height: 100vh;
+      background: #081020; border-left: 1px solid var(--gold-border); z-index: 100;
+      transform: translateX(100%); transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; padding: 24px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .cart-item {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px;
+      background: rgba(14, 25, 48, 0.9); border: 1px solid var(--line);
+      border-radius: 14px; padding: 10px; align-items: center;
+    }
+    .cart-item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #0c172c; }
+
+    /* Lightbox / Auction Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 14, 0.88); backdrop-filter: blur(12px);
+      z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(920px, 100%); background: #0a1326; border: 1px solid var(--gold-border);
+      border-radius: 26px; padding: 24px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+    }
+    .modal-card img { width: 100%; max-height: 480px; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
+
+    /* Fly-to-cart clone */
+    .fly-clone {
+      position: fixed; z-index: 200; pointer-events: none; border-radius: 14px; object-fit: cover;
+      box-shadow: 0 16px 36px rgba(229, 190, 87, 0.5);
+      transition: all 0.72s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(110px);
+      background: #0e1c36; border: 1px solid var(--gold); color: #fff;
+      padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      z-index: 150; transition: transform 0.3s ease; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .hero, .modal-card { grid-template-columns: 1fr; }
+    }
+    /* Footer */
+    .footer {
+      position: relative; z-index: 2;
+      margin-top: 56px;
+      background: linear-gradient(180deg, rgba(8, 16, 32, 0.92), rgba(4, 8, 16, 0.99));
+      border-top: 1px solid var(--gold-border);
+    }
+    .footer-inner {
+      max-width: 1400px; margin: 0 auto; padding: 44px 26px 26px;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 28px;
+    }
+    .footer-title {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-hi); margin-bottom: 12px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .footer-links a { color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-note { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .footer-bottom {
+      max-width: 1400px; margin: 0 auto; padding: 16px 26px 28px;
+      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 920px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gold-canvas"></canvas>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <div class="gab-logo">
+          <div class="gab-top">GAB</div>
+          <div class="gab-bot"><span>B</span><span class="gab-star">★</span><span>NK</span></div>
+          <div class="gab-url">www.gab.world</div>
+        </div>
+        <div>
+          <div style="font-weight:800;font-size:15px;letter-spacing:.08em;">GAB TRADING</div>
+          <div style="font-size:10.5px;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;">Official Flagship • Đoàn Việt Tiến</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#gallery" class="active">TÁC PHẨM & ĐẤU GIÁ</a>
+        <a href="#packages">GÓI HỢP TÁC B2B</a>
+        <a href="https://gab.rexon-tech.com/" target="_blank" rel="noopener">PHÒNG TRANH 3D ↗</a>
+      </nav>
+
+      <button class="btn btn-gold" id="cart-trigger" onclick="toggleCart(true)">
+        <span>Giỏ hàng GAB</span>
+        <span class="cart-pill" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">GAB Trading • Verified by VietKings & WorldKings</div>
+        <h1>Bộ Sưu Tập & Thương Mại <span>Đoàn Việt Tiến</span></h1>
+        <p class="hero-desc">
+          Không gian giao dịch chính thức các tác phẩm sơn dầu vẽ ngược kính cường lực bằng 10 đầu ngón tay, phiên đấu giá kỷ vật WorldKings – VietKings, quà tặng doanh nghiệp GAB Gift và gói hợp tác bản quyền.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="metric-num">1.500+</div><div class="metric-lbl">Tác phẩm sáng tác</div></div>
+          <div class="metric"><div class="metric-num">350+</div><div class="metric-lbl">Chân dung ngược kính</div></div>
+          <div class="metric"><div class="metric-num">3 QT • 6 VN</div><div class="metric-lbl">Kỷ lục xác lập</div></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-gold" href="#gallery">Khám phá tác phẩm</a>
+          <a class="btn btn-blue" href="https://gab.rexon-tech.com/" target="_blank" rel="noopener">Trải nghiệm 3D Showroom ↗</a>
+        </div>
+      </div>
+
+      <div class="artist-frame" id="artist-card" onmousemove="tiltArtist(event,this)" onmouseleave="this.style.transform=''">
+        <img src="https://anh.gab.world/user/kOoJDKLBoXdqJDivraGTUrlWaSk1/avatar/user/avatar_400x400.webp?v=5a02653ad7" alt="Họa sĩ Đoàn Việt Tiến" />
+        <div class="artist-title">ĐOÀN VIỆT TIẾN</div>
+        <div class="artist-sub">Họa sĩ • Kỷ lục gia Thế giới</div>
+        <div class="artist-loc">TP. Hồ Chí Minh • Tâm Pháp Họa Ngược Kính</div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="sec-header">
+        <div>
+          <h2>Tác Phẩm Nghệ Thuật & Kỷ Vật Đấu Giá</h2>
+          <p>Rê chuột lên từng bức tranh để xem hiệu ứng phản chiếu mặt kính; bấm vào tranh để soi phóng đại và xem hồ sơ chứng nhận GAB.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chips" id="chips"></div>
+        <input class="search-input" id="search" placeholder="Tìm tên tác phẩm, chất liệu, kỷ lục..." />
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section id="packages">
+      <div class="sec-header">
+        <div>
+          <h2>Gói Dịch Vụ GAB Trading (Doanh Nghiệp & Đối Tác)</h2>
+          <p>Chuẩn hóa theo Kế hoạch Thương mại GAB 2026: GAB Gift, Bản quyền nội dung, Sự kiện – Triển lãm và Co-Branding.</p>
+        </div>
+      </div>
+      <div class="pkg-grid" id="pkg-grid"></div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="backdrop" onclick="toggleCart(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold-hi);">Giỏ Hàng GAB</h3>
+      <button class="btn" onclick="toggleCart(false)">Đóng</button>
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div style="border-top:1px solid var(--line);padding-top:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700;">
+        <span>Tổng giá trị tạm tính</span>
+        <span id="drawer-total" style="color:var(--gold-hi);font-size:19px;">0 ₫</span>
+      </div>
+      <button class="btn btn-blue" style="width:100%;justify-content:center;" onclick="checkout()">Xác Nhận Đặt Mua / Xuất Báo Giá</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CART_KEY = "gab_trading_dvt_flagship_v1";
+
+    // Bộ dữ liệu tác phẩm & sản phẩm thương mại với ảnh tư liệu thật của Họa sĩ Đoàn Việt Tiến
+    const CATALOG = [
+      {
+        id: "dvt-01",
+        cat: "Chân dung ngược kính",
+        badge: "Độc bản bảo tàng",
+        title: "Chân Dung Lãnh Tụ Fidel Castro (Ngược Kính)",
+        spec: "Sơn dầu vẽ ngược kính cường lực bằng 10 đầu ngón tay • Ký tên gốc của KLG Thế giới Đoàn Việt Tiến",
+        cert: "Chứng thư xác thực GAB + Hồ sơ WorldKings 23 năm",
+        price: 185000000,
+        mode: "buy",
+        image: "https://imagevietnam.vnanet.vn//MediaUpload/Org/2026/02/06/doanviettien196-9-25-3.jpg"
+      },
+      {
+        id: "dvt-02",
+        cat: "Chân dung ngược kính",
+        badge: "Kỷ lục 350+ chân dung",
+        title: "Chân Dung Chủ Tịch Hồ Chí Minh (Tâm Pháp Họa)",
+        spec: "Vẽ ngược mặt sau tấm kính trong suốt bằng đầu ngón tay • Thuộc bộ sưu tập chân dung lịch sử",
+        cert: "Chứng thư xác thực GAB + Kỷ lục Việt Nam",
+        price: 220000000,
+        mode: "auction",
+        image: "https://file.qdnd.vn/data/images/13/2019/08/10/tvtuongvy/22%201.jpg?dpi=150&quality=100&w=575"
+      },
+      {
+        id: "dvt-03",
+        cat: "Trừu tượng kỷ lục",
+        badge: "Kỷ lục 6 phút 24 giây",
+        title: "Sắc Màu Tâm Thức — Trừu Tượng 10 Ngón Tay",
+        spec: "Sơn dầu ngược kính cường lực • Dòng tác phẩm lập Kỷ lục Thế giới hoàn thiện 12 bức trong 6'24\"",
+        cert: "Chứng thư xác thực GAB + Tem niêm phong",
+        price: 95000000,
+        mode: "buy",
+        image: "https://imagevietnam.vnanet.vn//MediaUpload/Org/2026/02/06/doanviettien156-9-22-36.jpg"
+      },
+      {
+        id: "dvt-04",
+        cat: "Tranh phong cảnh & Hoa",
+        badge: "Sẵn sàng giao dịch",
+        title: "Hoa Quỳnh Đỏ & Thân Mộc Ngược Kính",
+        spec: "Kỹ thuật vẽ chi tiết trước – phủ nền sau trên kính cường lực • Đã đóng khung mỹ thuật cao cấp",
+        cert: "Chứng thư xác thực GAB gốc",
+        price: 78000000,
+        mode: "buy",
+        image: "https://images2.thanhnien.vn/528068263637045248/2023/2/25/9a-doan-viet-tien-1-1677332674431649357707.jpg"
+      },
+      {
+        id: "dvt-05",
+        cat: "Tranh phong cảnh & Hoa",
+        badge: "Kỷ lục Việt Nam lần 4",
+        title: "Lá Xanh & Sương Sớm Phương Nam (Ngược Kính)",
+        spec: "Tác phẩm tiêu biểu thuộc dòng Tâm Pháp Họa Ngược Kính • Kèm ảnh tư liệu họa sĩ sáng tác trực tiếp",
+        cert: "Chứng thư xác thực GAB + Hồ sơ VietKings",
+        price: 88000000,
+        mode: "buy",
+        image: "https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/03/10/kp-510-15-3-9.jpg"
+      },
+      {
+        id: "dvt-06",
+        cat: "GAB Gift & Bản quyền",
+        badge: "B2B & Sự kiện",
+        title: "Bộ Sưu Tập Khai Sắc & Bản Quyền Hình Ảnh KLG",
+        spec: "Bao gồm ấn phẩm nghệ thuật có chữ ký tươi + quyền khai thác tư liệu hình ảnh KLG cho doanh nghiệp",
+        cert: "Hợp đồng bản quyền GAB Trading",
+        price: 35000000,
+        mode: "buy",
+        image: "https://imagevietnam.vnanet.vn//MediaUpload/Org/2026/02/06/doanviettien16-9-21-13.jpg"
+      }
+    ];
+
+    const PACKAGES = [
+      { id: "pkg-1", tier: "GÓI CƠ BẢN", name: "Giới Thiệu & Phân Phối", price: 70000000, label: "70 – 150 triệu ₫", perks: ["Quà tặng GAB Gift thiết kế riêng", "Truyền thông trên hệ sinh thái GAB", "Mở gian hàng trên Giỏ hàng GAB"] },
+      { id: "pkg-2", tier: "GÓI NÂNG CAO", name: "Thương Mại & Trải Nghiệm", price: 150000000, label: "150 – 300 triệu ₫", hot: true, perks: ["GAB Gift + Giỏ hàng GAB ưu tiên", "Tour / Workshop vẽ ngược kính cùng KLG", "Khai thác bản quyền nội dung số"] },
+      { id: "pkg-3", tier: "GÓI CHUYÊN SÂU", name: "Nền Tảng & Đồng Thương Hiệu", price: 300000000, label: "300 – 800 triệu ₫", perks: ["Co-Branding sản phẩm KLG × Doanh nghiệp", "Tổ chức sự kiện & Phiên đấu giá riêng", "Truyền thông đa kênh toàn quốc"] },
+      { id: "pkg-4", tier: "ĐỐI TÁC CHIẾN LƯỢC", name: "Toàn Diện & Quốc Tế", price: 800000000, label: "Từ 800 triệu ₫+", perks: ["Trọn gói 8 dịch vụ GAB Trading", "Kết nối triển lãm & đối tác quốc tế", "Đội ngũ vận hành riêng theo KPI"] }
+    ];
+
+    const state = {
+      cat: "Tất cả",
+      q: "",
+      cart: (() => { try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; } })()
+    };
+
+    const vnd = n => new Intl.NumberFormat("vi-VN").format(n) + " ₫";
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
+      document.getElementById("cart-count").textContent = state.cart.reduce((s, x) => s + x.qty, 0);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function addToCart(id, title, price, image, sourceImgEl) {
+      if (sourceImgEl) {
+        const r = sourceImgEl.getBoundingClientRect();
+        const cr = document.getElementById("cart-trigger").getBoundingClientRect();
+        const clone = document.createElement("img");
+        clone.src = image; clone.className = "fly-clone";
+        clone.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+        document.body.appendChild(clone);
+        requestAnimationFrame(() => {
+          clone.style.left = (cr.left + 14) + "px";
+          clone.style.top = (cr.top + 8) + "px";
+          clone.style.width = "34px";
+          clone.style.height = "34px";
+          clone.style.opacity = "0.2";
+        });
+        setTimeout(() => clone.remove(), 750);
+      }
+      const ex = state.cart.find(x => x.id === id);
+      if (ex) ex.qty += 1;
+      else state.cart.push({ id, title, price, image, qty: 1 });
+      saveCart(); renderDrawer();
+      toast(`Đã thêm "${title}" vào giỏ hàng GAB`);
+    }
+
+    function changeQty(id, d) {
+      const idx = state.cart.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      state.cart[idx].qty += d;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart(); renderDrawer();
+    }
+
+    function toggleCart(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+      if (open) renderDrawer();
+    }
+
+    function renderDrawer() {
+      const wrap = document.getElementById("drawer-items");
+      if (!state.cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:44px;">Chưa có tác phẩm nào trong giỏ.</p>`;
+        document.getElementById("drawer-total").textContent = "0 ₫";
+        return;
+      }
+      wrap.innerHTML = state.cart.map(it => `
+        <div class="cart-item">
+          <img src="${esc(it.image)}" alt="${esc(it.title)}" />
+          <div>
+            <div style="font-weight:700;font-size:13.5px;line-height:1.35;">${esc(it.title)}</div>
+            <div style="color:var(--gold);font-weight:800;font-size:13px;margin-top:4px;">${vnd(it.price)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
+            <button class="btn" style="padding:2px 9px;" onclick="changeQty('${it.id}',1)">+</button>
+            <span style="font-size:12px;font-weight:800;">${it.qty}</span>
+            <button class="btn" style="padding:2px 9px;" onclick="changeQty('${it.id}',-1)">-</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("drawer-total").textContent = vnd(state.cart.reduce((s, x) => s + x.price * x.qty, 0));
+    }
+
+    function checkout() {
+      if (!state.cart.length) return toast("Giỏ hàng đang trống");
+      const total = vnd(state.cart.reduce((s, x) => s + x.price * x.qty, 0));
+      const code = "GAB-TRD-" + Math.floor(100000 + Math.random() * 900000);
+      alert(`Đơn hàng ${code} đã được khởi tạo!\nTổng giá trị tạm tính: ${total}\nBộ phận GAB Trading sẽ liên hệ bàn giao chứng thư xác thực & tác phẩm.`);
+    }
+
+    function openLightbox(id) {
+      const p = CATALOG.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-card").innerHTML = `
+        <div><img src="${esc(p.image)}" alt="${esc(p.title)}" /></div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:10px;">${esc(p.badge)}</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.12;margin-bottom:10px;">${esc(p.title)}</h3>
+            <p style="color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:10px;">${esc(p.spec)}</p>
+            <div style="color:var(--emerald);font-size:12.5px;font-weight:700;">✓ ${esc(p.cert)}</div>
+            <div style="font-size:25px;font-weight:800;color:var(--gold-hi);margin-top:16px;">${vnd(p.price)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-gold" style="justify-content:center;" onclick="addToCart('${p.id}','${esc(p.title)}',${p.price},'${esc(p.image)}')">+ Thêm vào giỏ hàng GAB</button>
+            <a class="btn btn-blue" style="justify-content:center;" href="${esc(p.image)}" target="_blank" rel="noopener">Mở ảnh độ phân giải gốc ↗</a>
+            <button class="btn" style="justify-content:center;" onclick="closeModal()">Đóng</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function openAuction(id) {
+      const p = CATALOG.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-card").innerHTML = `
+        <div><img src="${esc(p.image)}" alt="${esc(p.title)}" /></div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">GAB Auction • Đấu giá tác phẩm KLG</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px;">${esc(p.title)}</h3>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Giá khởi điểm: <strong style="color:var(--gold-hi);">${vnd(p.price)}</strong></p>
+            <input class="search-input" id="bid-name" style="max-width:100%;width:100%;margin-bottom:8px;" placeholder="Họ tên nhà sưu tầm / Doanh nghiệp" />
+            <input class="search-input" id="bid-phone" style="max-width:100%;width:100%;margin-bottom:8px;" placeholder="Số điện thoại liên hệ" />
+            <input class="search-input" id="bid-amt" type="number" style="max-width:100%;width:100%;" value="${p.price + 15000000}" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-gold" style="flex:1;justify-content:center;" onclick="confirmBid('${esc(p.title)}')">Gửi mức giá</button>
+            <button class="btn" onclick="closeModal()">Hủy</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function confirmBid(title) {
+      const name = document.getElementById("bid-name").value.trim() || "Nhà sưu tầm";
+      const amt = Number(document.getElementById("bid-amt").value || 0);
+      closeModal();
+      toast(`Đã ghi nhận ${name} đặt giá ${vnd(amt)} cho "${title}"`);
+    }
+
+    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+    function cardSpotlight(e, el) {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }
+
+    function tiltArtist(e, el) {
+      const r = el.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+      el.style.transform = `perspective(900px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+    }
+
+    function renderChips() {
+      const cats = ["Tất cả", ...new Set(CATALOG.map(x => x.cat))];
+      document.getElementById("chips").innerHTML = cats.map(c =>
+        `<button class="chip ${state.cat === c ? "active" : ""}" onclick="state.cat='${c}';renderChips();renderGallery();">${c}</button>`
+      ).join("");
+    }
+
+    function renderGallery() {
+      const list = CATALOG.filter(p =>
+        (state.cat === "Tất cả" || p.cat === state.cat) &&
+        (!state.q.trim() || (p.title + p.spec + p.cat).toLowerCase().includes(state.q.trim().toLowerCase()))
+      );
+      document.getElementById("gallery-grid").innerHTML = list.map(p => `
+        <article class="art-card" onmousemove="cardSpotlight(event,this)">
+          <div class="art-stage" onclick="openLightbox('${p.id}')">
+            <span class="badge-top-left">${esc(p.badge)}</span>
+            <span class="badge-top-right">Soi chi tiết</span>
+            <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />
+          </div>
+          <div class="art-body">
+            <div>
+              <div class="art-title">${esc(p.title)}</div>
+              <div class="art-spec">${esc(p.spec)}</div>
+              <div class="art-cert">✓ ${esc(p.cert)}</div>
+            </div>
+            <div class="art-footer">
+              <div class="art-price">${vnd(p.price)}</div>
+              <div class="art-btns">
+                ${p.mode === "auction"
+                  ? `<button class="btn btn-blue" onclick="openAuction('${p.id}')">Đấu giá</button>`
+                  : `<button class="btn btn-gold" onclick="addToCart('${p.id}','${esc(p.title)}',${p.price},'${esc(p.image)}',this.closest('.art-card').querySelector('img'))">+ Giỏ hàng</button>`}
+                <button class="btn" onclick="openLightbox('${p.id}')">Xem</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderPackages() {
+      const avatar = "https://anh.gab.world/user/kOoJDKLBoXdqJDivraGTUrlWaSk1/avatar/user/avatar_400x400.webp?v=5a02653ad7";
+      document.getElementById("pkg-grid").innerHTML = PACKAGES.map(k => `
+        <article class="pkg-card ${k.hot ? "highlight" : ""}">
+          <div>
+            <div class="pkg-tag">${k.tier}</div>
+            <div class="pkg-name">${k.name}</div>
+            <div class="pkg-price">${k.label}</div>
+            <ul class="pkg-list">${k.perks.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+          <button class="btn ${k.hot ? "btn-gold" : "btn-blue"}" style="justify-content:center;" onclick="addToCart('${k.id}','Gói ${esc(k.name)}',${k.price},'${avatar}')">Chọn gói vào giỏ</button>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("search").addEventListener("input", e => { state.q = e.target.value; renderGallery(); });
+
+    (function initParticles() {
+      const c = document.getElementById("gold-canvas"), ctx = c.getContext("2d");
+      let w, h, pts = [];
+      const res = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+      res(); addEventListener("resize", res);
+      for (let i = 0; i < 48; i++) {
+        pts.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.2, vy: 0.22 + Math.random() * 0.6, a: 0.2 + Math.random() * 0.6 });
+      }
+      (function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.y += p.vy;
+          if (p.y > h) { p.y = -6; p.x = Math.random() * w; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 208, 97, ${p.a})`; ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    renderChips();
+    renderGallery();
+    renderPackages();
+    saveCart();
+  </script>
+</body>
+<footer class="footer">
+  
+    <div class="footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:12px;">
+          <div class="gab-logo">
+            <div class="gab-top">GAB</div>
+            <div class="gab-bot"><span>B</span><span class="gab-star">★</span><span>NK</span></div>
+            <div class="gab-url">www.gab.world</div>
+          </div>
+          <div>
+            <div style="font-weight:800;font-size:15px;letter-spacing:.08em;">GAB TRADING</div>
+            <div style="font-size:10.5px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;">Global Achievement Trading</div>
+          </div>
+        </div>
+        <p class="footer-note">
+          Kênh thương mại chuyên trách phát huy giá trị thành tựu kỷ lục — Flagship Họa sĩ Đoàn Việt Tiến.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-title">Giao Dịch & Trải Nghiệm</div>
+        <ul class="footer-links">
+          <li><a href="#gallery">Tác phẩm & Đấu giá</a></li>
+          <li><a href="#packages">Gói hợp tác B2B</a></li>
+          <li><a href="https://gab.rexon-tech.com/" target="_blank" rel="noopener">Phòng tranh 3D Showroom ↗</a></li>
+          <li><a onclick="toggleCart(true)">Mở giỏ hàng GAB</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">Hệ Sinh Thái & Đối Tác</div>
+        <ul class="footer-links">
+          <li><a href="https://gab.world/vi/bank/kOoJDKLBoXdqJDivraGTUrlWaSk1" target="_blank" rel="noopener">Hồ sơ GAB gốc ↗</a></li>
+          <li><a>VietKings • WorldKings</a></li>
+          <li><a>Happyland Hub • GZV • SHM</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">Xác Thực & Bàn Giao</div>
+        <p class="footer-note">
+          Mỗi tác phẩm & gói dịch vụ kèm hồ sơ xác thực GAB, hỗ trợ đóng gói, vận chuyển và hợp đồng thương mại minh bạch.
+        </p>
+        <div style="margin-top:12px;">
+          <button class="btn btn-gold" onclick="toggleCart(true)">Kiểm tra giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 GAB Trading • Đoàn Việt Tiến Flagship.</span>
+      <span>Navy – Gold – Blue Heritage Edition</span>
+    </div>
+  </footer>
+</html>
