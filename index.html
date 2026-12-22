@@ -6,7 +6,7 @@
   <title>GAB Trading Flagship — Họa Sĩ Đoàn Việt Tiến | Official Art & Record Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #040812;
@@ -26,7 +26,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       background:
         radial-gradient(1100px 620px at 85% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
         radial-gradient(900px 580px at 10% 5%, rgba(229, 190, 87, 0.18), transparent 58%),
@@ -48,7 +48,7 @@
       border-bottom: 1px solid var(--line);
     }
     .header-inner {
-      max-width: 1400px; margin: 0 auto; padding: 12px 26px;
+      position: relative; max-width: 1400px; margin: 0 auto; padding: 12px 26px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
@@ -64,7 +64,7 @@
     .gab-star { color: var(--gold); text-shadow: 0 0 10px rgba(14, 165, 233, 0.95); }
     .gab-url { font-size: 7.2px; font-style: italic; color: #cbd5e1; text-align: center; }
 
-    .nav { display: flex; gap: 24px; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; }
+    .nav { display: flex; gap: 24px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
     .nav a { color: var(--muted); text-decoration: none; position: relative; padding: 6px 0; transition: color 0.25s; }
     .nav a:hover, .nav a.active { color: #fff; }
     .nav a::after {
@@ -98,6 +98,19 @@
       font-size: 11px; font-weight: 800; min-width: 22px; height: 22px;
       border-radius: 999px; display: grid; place-items: center; padding: 0 6px;
     }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(14, 25, 48, 0.85);
+      color: var(--text); cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block; width: 19px; height: 2px; border-radius: 2px;
+      background: currentColor; transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
 
     .container { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 30px 26px 110px; }
 
@@ -123,7 +136,7 @@
       border: 1px solid var(--gold-border); padding: 7px 15px; border-radius: 999px; margin-bottom: 16px;
     }
     .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(38px, 4.8vw, 64px); line-height: 1.02; font-weight: 700; margin-bottom: 14px;
     }
     .hero h1 span {
@@ -152,7 +165,7 @@
       width: 100%; aspect-ratio: 1 / 1.06; object-fit: cover; object-position: top center;
       border-radius: 18px; border: 2px solid var(--gold); display: block; margin-bottom: 14px;
     }
-    .artist-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--gold-hi); }
+    .artist-title { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--gold-hi); }
     .artist-sub { font-size: 11.5px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
     .artist-loc { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
@@ -161,7 +174,7 @@
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
       gap: 14px; margin-bottom: 20px;
     }
-    .sec-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.4vw, 42px); color: var(--gold-hi); }
+    .sec-header h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(30px, 3.4vw, 42px); color: var(--gold-hi); }
     .sec-header p { color: var(--muted); font-size: 14px; max-width: 680px; }
 
     /* Filter & Search Bar */
@@ -238,7 +251,7 @@
     }
 
     .art-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .art-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+    .art-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
     .art-spec { font-size: 12.5px; color: var(--muted); line-height: 1.58; }
     .art-cert {
       display: inline-flex; align-items: center; gap: 6px;
@@ -264,7 +277,7 @@
       background: linear-gradient(180deg, rgba(229, 190, 87, 0.14), rgba(11, 20, 38, 0.96));
     }
     .pkg-tag { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; }
-    .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; margin-top: 2px; }
+    .pkg-name { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; margin-top: 2px; }
     .pkg-price { font-size: 22px; font-weight: 800; color: var(--gold-hi); margin: 6px 0 10px; }
     .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--muted); }
     .pkg-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
@@ -296,7 +309,7 @@
     .modal-card {
       width: min(920px, 100%); background: #0a1326; border: 1px solid var(--gold-border);
       border-radius: 26px; padding: 24px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75); max-height: 92vh; overflow-y: auto;
     }
     .modal-card img { width: 100%; max-height: 480px; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
 
@@ -316,8 +329,26 @@
     .toast.show { transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 920px) {
-      .nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-inner { gap: 12px; }
+      .nav {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0; z-index: 70;
+        display: flex; flex-direction: column; gap: 4px; padding: 12px;
+        background: rgba(5, 11, 23, 0.98); border: 1px solid var(--line);
+        border-top: 0; border-radius: 0 0 18px 18px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+        visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      }
+      .nav.open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
+      .nav a { padding: 13px 12px; border-radius: 10px; }
+      .nav a:hover, .nav a.active { background: rgba(255, 255, 255, 0.06); }
+      .nav a::after { display: none; }
       .hero, .modal-card { grid-template-columns: 1fr; }
+      .container { padding-top: 22px; }
+      .hero { padding: 28px; gap: 26px; }
+      .artist-frame { width: min(100%, 380px); margin: 0 auto; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+      .modal-card img { max-height: 42vh; }
     }
     /* Footer */
     .footer {
@@ -349,6 +380,52 @@
     }
     @media (max-width: 560px) {
       .footer-inner { grid-template-columns: 1fr; }
+      .header-inner { padding: 10px 14px; gap: 8px; }
+      .brand { gap: 9px; min-width: 0; }
+      .gab-logo { width: 54px; height: 42px; padding: 3px 5px; border-radius: 9px; }
+      .gab-top { font-size: 12px; }
+      .gab-bot { font-size: 10px; }
+      .gab-url { font-size: 5.8px; }
+      .header-brand-title { font-size: 12px !important; }
+      .header-brand-subtitle { font-size: 8px !important; letter-spacing: 0.06em !important; }
+      .header-actions { gap: 7px; }
+      #cart-trigger { padding: 9px 10px; gap: 6px; font-size: 11px; }
+      .cart-label { display: none; }
+      .menu-toggle { width: 40px; height: 40px; flex: 0 0 40px; }
+      .container { padding: 18px 14px 64px; }
+      .hero { padding: 22px 18px; border-radius: 22px; gap: 22px; }
+      .hero h1 { font-size: clamp(34px, 9vw, 46px); }
+      .hero-desc { font-size: 13.5px; line-height: 1.7; }
+      .eyebrow { font-size: 9px; letter-spacing: 0.1em; padding: 7px 10px; }
+      .metrics { gap: 8px; }
+      .metric { padding: 11px 9px; border-radius: 13px; }
+      .metric-num { font-size: 17px; }
+      .metric-lbl { font-size: 9px; line-height: 1.4; }
+      .hero .btn { width: 100%; justify-content: center; }
+      .artist-frame { padding: 12px; }
+      .sec-header { align-items: flex-start; }
+      .sec-header h2 { font-size: 28px; line-height: 1.15; }
+      .sec-header p { font-size: 12.5px; line-height: 1.65; }
+      .filter-bar { padding: 12px; border-radius: 16px; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 3px; }
+      .chip { flex: 0 0 auto; }
+      .search-input { min-width: 0; max-width: none; width: 100%; }
+      .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 36px; }
+      .art-card { border-radius: 19px; }
+      .art-body { padding: 16px; }
+      .art-title { font-size: 22px; }
+      .art-spec { font-size: 12px; }
+      .art-footer { align-items: flex-start; flex-direction: column; }
+      .art-btns { width: 100%; }
+      .art-btns .btn { flex: 1; justify-content: center; padding: 9px 10px; }
+      .pkg-grid { grid-template-columns: minmax(0, 1fr); }
+      .pkg-card { padding: 19px; }
+      .drawer { padding: 18px; }
+      .modal { padding: 10px; }
+      .modal-card { padding: 15px; gap: 16px; border-radius: 20px; }
+      .modal-card img { max-height: 32vh; }
+      .footer-inner { padding: 32px 18px 22px; gap: 24px; }
+      .footer-bottom { padding: 14px 18px 24px; }
     }
   </style>
 </head>
@@ -364,21 +441,26 @@
           <div class="gab-url">www.gab.world</div>
         </div>
         <div>
-          <div style="font-weight:800;font-size:15px;letter-spacing:.08em;">GAB TRADING</div>
-          <div style="font-size:10.5px;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;">Official Flagship • Đoàn Việt Tiến</div>
+          <div class="header-brand-title" style="font-weight:800;font-size:15px;letter-spacing:.08em;">GAB TRADING</div>
+          <div class="header-brand-subtitle" style="font-size:10.5px;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;">Official Flagship • Đoàn Việt Tiến</div>
         </div>
       </a>
 
-      <nav class="nav">
-        <a href="#gallery" class="active">TÁC PHẨM & ĐẤU GIÁ</a>
-        <a href="#packages">GÓI HỢP TÁC B2B</a>
+      <nav class="nav" id="primary-nav" aria-label="Điều hướng chính">
+        <a href="#gallery" class="active" onclick="closeMobileMenu()">TÁC PHẨM & ĐẤU GIÁ</a>
+        <a href="#packages" onclick="closeMobileMenu()">GÓI HỢP TÁC B2B</a>
         <a href="https://gab.rexon-tech.com/" target="_blank" rel="noopener">PHÒNG TRANH 3D ↗</a>
       </nav>
 
-      <button class="btn btn-gold" id="cart-trigger" onclick="toggleCart(true)">
-        <span>Giỏ hàng GAB</span>
+      <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
+      <button class="btn btn-gold" id="cart-trigger" aria-label="Mở giỏ hàng GAB" onclick="toggleCart(true)">
+        <span class="cart-label">Giỏ hàng GAB</span>
         <span class="cart-pill" id="cart-count">0</span>
       </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-controls="primary-nav" aria-expanded="false" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
     </div>
   </header>
 
@@ -439,7 +521,7 @@
   <div class="backdrop" id="backdrop" onclick="toggleCart(false)"></div>
   <aside class="drawer" id="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold-hi);">Giỏ Hàng GAB</h3>
+      <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:30px;color:var(--gold-hi);">Giỏ Hàng GAB</h3>
       <button class="btn" onclick="toggleCart(false)">Đóng</button>
     </div>
     <div class="drawer-items" id="drawer-items"></div>
@@ -596,6 +678,21 @@
       if (open) renderDrawer();
     }
 
+    function toggleMobileMenu() {
+      const button = document.getElementById("menu-toggle");
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      button.setAttribute("aria-label", isOpen ? "Mở menu" : "Đóng menu");
+      document.getElementById("primary-nav").classList.toggle("open", !isOpen);
+    }
+
+    function closeMobileMenu() {
+      const button = document.getElementById("menu-toggle");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Mở menu");
+      document.getElementById("primary-nav").classList.remove("open");
+    }
+
     function renderDrawer() {
       const wrap = document.getElementById("drawer-items");
       if (!state.cart.length) {
@@ -635,7 +732,7 @@
         <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
           <div>
             <div class="eyebrow" style="margin-bottom:10px;">${esc(p.badge)}</div>
-            <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.12;margin-bottom:10px;">${esc(p.title)}</h3>
+            <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:32px;line-height:1.12;margin-bottom:10px;">${esc(p.title)}</h3>
             <p style="color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:10px;">${esc(p.spec)}</p>
             <div style="color:var(--emerald);font-size:12.5px;font-weight:700;">✓ ${esc(p.cert)}</div>
             <div style="font-size:25px;font-weight:800;color:var(--gold-hi);margin-top:16px;">${vnd(p.price)}</div>
@@ -658,7 +755,7 @@
         <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div>
             <div class="eyebrow" style="margin-bottom:8px;">GAB Auction • Đấu giá tác phẩm KLG</div>
-            <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px;">${esc(p.title)}</h3>
+            <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:30px;margin-bottom:6px;">${esc(p.title)}</h3>
             <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Giá khởi điểm: <strong style="color:var(--gold-hi);">${vnd(p.price)}</strong></p>
             <input class="search-input" id="bid-name" style="max-width:100%;width:100%;margin-bottom:8px;" placeholder="Họ tên nhà sưu tầm / Doanh nghiệp" />
             <input class="search-input" id="bid-phone" style="max-width:100%;width:100%;margin-bottom:8px;" placeholder="Số điện thoại liên hệ" />
