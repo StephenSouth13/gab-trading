@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GAB Trading Flagship — Họa Sĩ Đoàn Việt Tiến | Official Art & Record Store</title>
+  <link rel="icon" type="image/png" href="logo/logo.png" />
+  <link rel="apple-touch-icon" href="logo/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #040812;
@@ -24,9 +26,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    button, input, select, textarea { font: inherit; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-family: 'Montserrat', system-ui, sans-serif;
       background:
         radial-gradient(1100px 620px at 85% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
         radial-gradient(900px 580px at 10% 5%, rgba(229, 190, 87, 0.18), transparent 58%),
@@ -130,7 +133,7 @@
       border: 1px solid var(--gold-border); padding: 7px 15px; border-radius: 999px; margin-bottom: 16px;
     }
     .hero h1 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Montserrat', system-ui, sans-serif;
       font-size: clamp(38px, 4.8vw, 64px); line-height: 1.02; font-weight: 700; margin-bottom: 14px;
     }
     .hero h1 span {
@@ -159,7 +162,7 @@
       width: 100%; aspect-ratio: 1 / 1.06; object-fit: cover; object-position: top center;
       border-radius: 18px; border: 2px solid var(--gold); display: block; margin-bottom: 14px;
     }
-    .artist-title { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--gold-hi); }
+    .artist-title { font-family: 'Montserrat', system-ui, sans-serif; font-size: 28px; font-weight: 800; color: var(--gold-hi); }
     .artist-sub { font-size: 11.5px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
     .artist-loc { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
@@ -168,7 +171,7 @@
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
       gap: 14px; margin-bottom: 20px;
     }
-    .sec-header h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(30px, 3.4vw, 42px); color: var(--gold-hi); }
+    .sec-header h2 { font-family: 'Montserrat', system-ui, sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; color: var(--gold-hi); }
     .sec-header p { color: var(--muted); font-size: 14px; max-width: 680px; }
 
     /* Filter & Search Bar */
@@ -245,7 +248,7 @@
     }
 
     .art-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .art-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+    .art-title { font-family: 'Montserrat', system-ui, sans-serif; font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
     .art-spec { font-size: 12.5px; color: var(--muted); line-height: 1.58; }
     .art-cert {
       display: inline-flex; align-items: center; gap: 6px;
@@ -259,22 +262,66 @@
     .art-btns { display: flex; gap: 8px; }
 
     /* Trading Packages */
-    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
     .pkg-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      transition: transform 0.25s, border-color 0.25s;
+      position: relative; isolation: isolate; overflow: hidden;
+      background: linear-gradient(160deg, rgba(15, 29, 53, 0.98), rgba(7, 13, 26, 0.98));
+      border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+      display: flex; flex-direction: column; gap: 18px; min-width: 0;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
-    .pkg-card:hover { transform: translateY(-4px); border-color: var(--gold-border); }
+    .pkg-card::before {
+      content: ""; position: absolute; z-index: -1; width: 220px; height: 220px; right: -120px; top: -130px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.13), transparent 70%);
+      pointer-events: none;
+    }
+    .pkg-card:hover { transform: translateY(-5px); border-color: var(--gold-border); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38); }
     .pkg-card.highlight {
       border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(229, 190, 87, 0.14), rgba(11, 20, 38, 0.96));
+      background: linear-gradient(160deg, rgba(51, 42, 24, 0.96), rgba(13, 23, 41, 0.99) 58%);
+      box-shadow: 0 20px 52px rgba(229, 190, 87, 0.12), inset 0 1px 0 rgba(255, 234, 159, 0.18);
     }
-    .pkg-tag { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; }
-    .pkg-name { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; margin-top: 2px; }
-    .pkg-price { font-size: 22px; font-weight: 800; color: var(--gold-hi); margin: 6px 0 10px; }
-    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--muted); }
-    .pkg-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+    .pkg-content { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; gap: 16px; }
+    .pkg-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pkg-tag {
+      color: var(--cyan); font-size: 9px; line-height: 1.4; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .pkg-index { color: rgba(255, 234, 159, 0.55); font-size: 20px; font-weight: 800; letter-spacing: 0.04em; }
+    .pkg-highlight-label {
+      align-self: flex-start; margin-top: -6px; padding: 5px 9px;
+      border: 1px solid var(--gold-border); border-radius: 999px;
+      color: var(--gold-hi); background: rgba(229, 190, 87, 0.1);
+      font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .pkg-name { font-size: 20px; line-height: 1.35; font-weight: 800; letter-spacing: -0.035em; }
+    .pkg-summary { color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+    .pkg-price-box {
+      padding: 13px 14px; border: 1px solid rgba(229, 190, 87, 0.18);
+      border-radius: 14px; background: rgba(3, 8, 18, 0.44);
+    }
+    .pkg-price-caption { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .pkg-price { display: block; color: var(--gold-hi); font-size: clamp(16px, 1.35vw, 20px); font-weight: 800; line-height: 1.35; margin-top: 4px; }
+    .pkg-fit { padding-left: 11px; border-left: 2px solid var(--cyan); }
+    .pkg-fit-label, .pkg-includes-label { display: block; color: var(--cyan); font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .pkg-fit p { color: #dce8f8; font-size: 12px; line-height: 1.6; margin-top: 4px; }
+    .pkg-includes-label { color: var(--gold-hi); margin-bottom: -7px; }
+    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .pkg-list li { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 8px; align-items: flex-start; }
+    .pkg-check {
+      display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px;
+      border-radius: 50%; color: var(--emerald); background: rgba(16, 185, 129, 0.12); font-size: 10px; font-weight: 900;
+    }
+    .pkg-list strong { display: block; color: #f5f8ff; font-size: 11.5px; font-weight: 700; line-height: 1.5; }
+    .pkg-list span { display: block; color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 2px; }
+    .pkg-cta { position: relative; z-index: 1; width: 100%; justify-content: center; min-height: 43px; }
+    .pkg-disclaimer {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 14px 16px;
+      color: var(--muted); background: rgba(10, 19, 36, 0.72); border: 1px solid var(--line);
+      border-radius: 14px; font-size: 11px; line-height: 1.65;
+    }
+    .pkg-disclaimer strong { color: var(--gold-hi); white-space: nowrap; }
 
     /* Cart Drawer */
     .backdrop { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.76); backdrop-filter: blur(8px); z-index: 90; display: none; }
@@ -343,6 +390,10 @@
       .artist-frame { width: min(100%, 380px); margin: 0 auto; }
       .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
       .modal-card img { max-height: 42vh; }
+      .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1150px) and (min-width: 921px) {
+      .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     /* Footer */
     .footer {
@@ -409,8 +460,11 @@
       .art-footer { align-items: flex-start; flex-direction: column; }
       .art-btns { width: 100%; }
       .art-btns .btn { flex: 1; justify-content: center; padding: 9px 10px; }
-      .pkg-grid { grid-template-columns: minmax(0, 1fr); }
+      .pkg-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
       .pkg-card { padding: 19px; }
+      .pkg-name { font-size: 19px; }
+      .pkg-price { font-size: 19px; }
+      .pkg-disclaimer { flex-direction: column; gap: 4px; }
       .drawer { padding: 18px; }
       .modal { padding: 10px; }
       .modal-card { padding: 15px; gap: 16px; border-radius: 20px; }
@@ -497,18 +551,23 @@
     <section id="packages">
       <div class="sec-header">
         <div>
-          <h2>Gói Dịch Vụ GAB Trading (Doanh Nghiệp & Đối Tác)</h2>
-          <p>Chuẩn hóa theo Kế hoạch Thương mại GAB 2026: GAB Gift, Bản quyền nội dung, Sự kiện – Triển lãm và Co-Branding.</p>
+          <div class="eyebrow">GAB Partner Program • 2026</div>
+          <h2>Gói Hợp Tác B2B</h2>
+          <p>Từ quà tặng thương hiệu đến đồng hành chiến lược — chọn cấu hình phù hợp với mục tiêu, quy mô và ngân sách doanh nghiệp.</p>
         </div>
       </div>
       <div class="pkg-grid" id="pkg-grid"></div>
+      <div class="pkg-disclaimer">
+        <strong>Ngân sách tham khảo</strong>
+        <span>Phạm vi quyền lợi, sản lượng, bản quyền sử dụng, chi phí sản xuất và lịch triển khai sẽ được xác nhận trong đề xuất/báo giá chính thức theo nhu cầu thực tế.</span>
+      </div>
     </section>
   </main>
 
   <div class="backdrop" id="backdrop" onclick="toggleCart(false)"></div>
   <aside class="drawer" id="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:30px;color:var(--gold-hi);">Giỏ Hàng GAB</h3>
+      <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;color:var(--gold-hi);">Giỏ Hàng GAB</h3>
       <button class="btn" onclick="toggleCart(false)">Đóng</button>
     </div>
     <div class="drawer-items" id="drawer-items"></div>
@@ -601,10 +660,51 @@
     ];
 
     const PACKAGES = [
-      { id: "pkg-1", tier: "GÓI CƠ BẢN", name: "Giới Thiệu & Phân Phối", price: 70000000, label: "70 – 150 triệu ₫", perks: ["Quà tặng GAB Gift thiết kế riêng", "Truyền thông trên hệ sinh thái GAB", "Mở gian hàng trên Giỏ hàng GAB"] },
-      { id: "pkg-2", tier: "GÓI NÂNG CAO", name: "Thương Mại & Trải Nghiệm", price: 150000000, label: "150 – 300 triệu ₫", hot: true, perks: ["GAB Gift + Giỏ hàng GAB ưu tiên", "Tour / Workshop vẽ ngược kính cùng KLG", "Khai thác bản quyền nội dung số"] },
-      { id: "pkg-3", tier: "GÓI CHUYÊN SÂU", name: "Nền Tảng & Đồng Thương Hiệu", price: 300000000, label: "300 – 800 triệu ₫", perks: ["Co-Branding sản phẩm KLG × Doanh nghiệp", "Tổ chức sự kiện & Phiên đấu giá riêng", "Truyền thông đa kênh toàn quốc"] },
-      { id: "pkg-4", tier: "ĐỐI TÁC CHIẾN LƯỢC", name: "Toàn Diện & Quốc Tế", price: 800000000, label: "Từ 800 triệu ₫+", perks: ["Trọn gói 8 dịch vụ GAB Trading", "Kết nối triển lãm & đối tác quốc tế", "Đội ngũ vận hành riêng theo KPI"] }
+      {
+        id: "pkg-1", index: "01", tier: "GÓI CƠ BẢN", name: "Giới Thiệu & Phân Phối",
+        summary: "Khởi đầu hợp tác cùng hệ sinh thái GAB, tập trung giới thiệu thương hiệu và mở kênh phân phối.",
+        fit: "Doanh nghiệp lần đầu triển khai quà tặng nghệ thuật hoặc muốn thử nghiệm kênh bán hàng mới.",
+        price: 70000000, label: "70 – 150 triệu ₫",
+        perks: [
+          { title: "Quà tặng GAB Gift thiết kế riêng", detail: "Định hướng sản phẩm quà tặng theo câu chuyện và nhận diện thương hiệu." },
+          { title: "Giới thiệu trên hệ sinh thái GAB", detail: "Truyền thông thương hiệu/sản phẩm theo nội dung hai bên thống nhất." },
+          { title: "Gian hàng đối tác", detail: "Mở gian hàng trên Giỏ hàng GAB để giới thiệu sản phẩm." }
+        ]
+      },
+      {
+        id: "pkg-2", index: "02", tier: "GÓI NÂNG CAO", name: "Thương Mại & Trải Nghiệm",
+        summary: "Kết hợp quà tặng, trải nghiệm nghệ thuật và nội dung số trong một chương trình hợp tác.",
+        fit: "Doanh nghiệp cần hoạt động tri ân, gắn kết khách hàng hoặc tạo trải nghiệm thương hiệu.",
+        price: 150000000, label: "150 – 300 triệu ₫", hot: true,
+        perks: [
+          { title: "GAB Gift & ưu tiên gian hàng", detail: "Kết hợp quà tặng nghệ thuật với vị trí ưu tiên trên Giỏ hàng GAB." },
+          { title: "Tour / workshop cùng Kỷ lục gia", detail: "Trải nghiệm nghệ thuật vẽ ngược kính; hình thức và quy mô thống nhất theo chương trình." },
+          { title: "Khai thác nội dung số", detail: "Phạm vi hình ảnh, kênh sử dụng và thời hạn cấp quyền được xác định trong thỏa thuận." }
+        ]
+      },
+      {
+        id: "pkg-3", index: "03", tier: "GÓI CHUYÊN SÂU", name: "Nền Tảng & Đồng Thương Hiệu",
+        summary: "Phát triển hoạt động co-branding, sự kiện riêng và truyền thông đa kênh theo mục tiêu chung.",
+        fit: "Thương hiệu muốn tạo chiến dịch nổi bật, bộ sưu tập hợp tác hoặc sự kiện dành riêng cho khách hàng.",
+        price: 300000000, label: "300 – 800 triệu ₫",
+        perks: [
+          { title: "Co-branding KLG × Doanh nghiệp", detail: "Xây dựng ý tưởng sản phẩm/ấn phẩm đồng thương hiệu theo định hướng hai bên." },
+          { title: "Sự kiện & phiên đấu giá riêng", detail: "Tư vấn nội dung và hình thức tổ chức theo mục tiêu, địa điểm và ngân sách." },
+          { title: "Truyền thông đa kênh", detail: "Lập kế hoạch giới thiệu chiến dịch trên các kênh phù hợp với phạm vi hợp tác." }
+        ]
+      },
+      {
+        id: "pkg-4", index: "04", tier: "ĐỐI TÁC CHIẾN LƯỢC", name: "Toàn Diện & Quốc Tế",
+        summary: "Cấu hình đồng hành dài hạn, tích hợp các mảng dịch vụ GAB Trading và mục tiêu phát triển quốc tế.",
+        fit: "Doanh nghiệp cần đầu mối phối hợp xuyên suốt cho nhiều hoạt động thương mại, sự kiện và thương hiệu.",
+        price: 800000000, label: "Từ 800 triệu ₫+",
+        perks: [
+          { title: "Quà tặng & phân phối", detail: "GAB Gift thiết kế riêng, kết nối kênh thương mại và gian hàng đối tác." },
+          { title: "Truyền thông & bản quyền", detail: "Giới thiệu thương hiệu và nội dung số; quyền khai thác chốt theo kênh, thời hạn và hồ sơ." },
+          { title: "Trải nghiệm & đồng thương hiệu", detail: "Workshop cùng KLG và phát triển ý tưởng co-branding theo mục tiêu doanh nghiệp." },
+          { title: "Sự kiện & kết nối quốc tế", detail: "Triển lãm, phiên đấu giá riêng; đầu mối phối hợp và KPI thống nhất trước triển khai." }
+        ]
+      }
     ];
 
     const state = {
@@ -719,7 +819,7 @@
         <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
           <div>
             <div class="eyebrow" style="margin-bottom:10px;">${esc(p.badge)}</div>
-            <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:32px;line-height:1.12;margin-bottom:10px;">${esc(p.title)}</h3>
+            <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:32px;line-height:1.12;margin-bottom:10px;">${esc(p.title)}</h3>
             <p style="color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:10px;">${esc(p.spec)}</p>
             <div style="color:var(--emerald);font-size:12.5px;font-weight:700;">✓ ${esc(p.cert)}</div>
             <div style="font-size:25px;font-weight:800;color:var(--gold-hi);margin-top:16px;">${vnd(p.price)}</div>
@@ -742,7 +842,7 @@
         <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div>
             <div class="eyebrow" style="margin-bottom:8px;">GAB Auction • Đấu giá tác phẩm KLG</div>
-            <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:30px;margin-bottom:6px;">${esc(p.title)}</h3>
+            <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;margin-bottom:6px;">${esc(p.title)}</h3>
             <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Giá khởi điểm: <strong style="color:var(--gold-hi);">${vnd(p.price)}</strong></p>
             <input class="search-input" id="bid-name" style="max-width:100%;width:100%;margin-bottom:8px;" placeholder="Họ tên nhà sưu tầm / Doanh nghiệp" />
             <input class="search-input" id="bid-phone" style="max-width:100%;width:100%;margin-bottom:8px;" placeholder="Số điện thoại liên hệ" />
@@ -821,14 +921,34 @@
     function renderPackages() {
       const avatar = "https://anh.gab.world/user/kOoJDKLBoXdqJDivraGTUrlWaSk1/avatar/user/avatar_400x400.webp?v=5a02653ad7";
       document.getElementById("pkg-grid").innerHTML = PACKAGES.map(k => `
-        <article class="pkg-card ${k.hot ? "highlight" : ""}">
-          <div>
-            <div class="pkg-tag">${k.tier}</div>
-            <div class="pkg-name">${k.name}</div>
-            <div class="pkg-price">${k.label}</div>
-            <ul class="pkg-list">${k.perks.map(x => `<li>${x}</li>`).join("")}</ul>
+        <article class="pkg-card ${k.hot ? "highlight" : ""}" aria-label="${esc(k.tier)}: ${esc(k.name)}">
+          <div class="pkg-content">
+            <div class="pkg-topline">
+              <span class="pkg-tag">${esc(k.tier)}</span>
+              <span class="pkg-index">${esc(k.index)}</span>
+            </div>
+            ${k.hot ? `<span class="pkg-highlight-label">Được quan tâm</span>` : ""}
+            <div>
+              <h3 class="pkg-name">${esc(k.name)}</h3>
+              <p class="pkg-summary">${esc(k.summary)}</p>
+            </div>
+            <div class="pkg-price-box">
+              <span class="pkg-price-caption">Ngân sách tham khảo</span>
+              <span class="pkg-price">${esc(k.label)}</span>
+            </div>
+            <div class="pkg-fit">
+              <span class="pkg-fit-label">Phù hợp với</span>
+              <p>${esc(k.fit)}</p>
+            </div>
+            <div class="pkg-includes-label">Hạng mục hợp tác</div>
+            <ul class="pkg-list">${k.perks.map(item => `
+              <li>
+                <span class="pkg-check" aria-hidden="true">✓</span>
+                <div><strong>${esc(item.title)}</strong><span>${esc(item.detail)}</span></div>
+              </li>
+            `).join("")}</ul>
           </div>
-          <button class="btn ${k.hot ? "btn-gold" : "btn-blue"}" style="justify-content:center;" onclick="addToCart('${k.id}','Gói ${esc(k.name)}',${k.price},'${avatar}')">Chọn gói vào giỏ</button>
+          <button class="btn pkg-cta ${k.hot ? "btn-gold" : "btn-blue"}" onclick="addToCart('${k.id}','Gói ${esc(k.name)}',${k.price},'${avatar}')">Chọn gói báo giá</button>
         </article>
       `).join("");
     }
