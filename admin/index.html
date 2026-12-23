@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="../showroom-data.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -281,6 +282,7 @@
         <button class="nav-item" type="button" data-view="accounts"><span class="nav-icon">♙</span>Tài khoản & phân quyền</button>
         <button class="nav-item" type="button" data-view="products"><span class="nav-icon">◇</span>Sản phẩm</button>
         <button class="nav-item" type="button" data-view="categories"><span class="nav-icon">▤</span>Danh mục</button>
+        <button class="nav-item" type="button" data-view="showrooms"><span class="nav-icon">◉</span>Showroom 3D</button>
         <div class="workspace-label">Vận hành website</div>
         <button class="nav-item" type="button" data-view="media"><span class="nav-icon">▧</span>Kho nội dung & dung lượng</button>
         <button class="nav-item" type="button" data-view="website"><span class="nav-icon">◫</span>Quản trị website</button>
@@ -292,7 +294,7 @@
           <div class="storage-track"><i id="sideStorageBar"></i></div>
           <div class="storage-caption">Chỉ tính file chọn trong phiên UI này</div>
         </div>
-        <div class="preview-flag">UI PREVIEW · Chưa có đăng nhập, API hay lưu trữ thật. Dữ liệu nhập ở đây chỉ tồn tại đến khi tải lại trang.</div>
+        <div class="preview-flag">UI PREVIEW · Chưa có đăng nhập/API. Cấu hình showroom lưu trong trình duyệt; dữ liệu CMS khác chỉ tồn tại trong phiên.</div>
         <div class="user-chip"><div class="user-avatar">GA</div><div><div class="user-name">GAB Administrator</div><div class="user-role">Vai trò giao diện · Super Admin</div></div></div>
       </div>
     </aside>
@@ -309,7 +311,7 @@
         </div>
       </header>
       <div class="content">
-        <div class="preview-banner"><span><strong>GIAO DIỆN TÍCH HỢP · BẢN PREVIEW</strong> &nbsp; Các thao tác chỉ chạy trong bộ nhớ phiên hiện tại, chưa ghi dữ liệu hoặc tải file lên server.</span><span id="todayLabel"></span></div>
+        <div class="preview-banner"><span><strong>GIAO DIỆN TÍCH HỢP · BẢN PREVIEW</strong> &nbsp; Cấu hình showroom lưu trong localStorage của trình duyệt; các phân hệ khác vẫn là dữ liệu phiên, chưa có server/API.</span><span id="todayLabel"></span></div>
 
         <section class="page active" id="view-dashboard" data-label="Tổng quan">
           <div class="page-heading"><div><div class="eyebrow">Record Society · Control room</div><h1>Tổng quan vận hành</h1><p>Bức tranh hoạt động chung của danh bạ kỷ lục gia, nội dung, sản phẩm và lịch trình.</p></div><button class="button primary" type="button" data-open="schedule">＋ Tạo lịch trình</button></div>
@@ -377,6 +379,13 @@
           <div class="summary-grid"><article class="summary-card"><strong>Danh mục hồ sơ</strong><p>Lãnh đạo cấp cao · Hội đồng sáng lập · Hội đồng xác lập · Hội đồng phát triển · Tri ân và tưởng niệm.</p></article><article class="summary-card"><strong>Danh mục thương mại</strong><p>Độc lập với nhóm hồ sơ; sản phẩm có thể được gán nhiều danh mục.</p></article><article class="summary-card"><strong>Quan hệ phân cấp</strong><p>Sẵn sàng cho nhóm cha/con, thứ tự hiển thị và bộ lọc đa danh mục.</p></article></div>
         </section>
 
+        <section class="page" id="view-showrooms" data-label="Showroom 3D">
+          <div class="page-heading"><div><div class="eyebrow">Exhibitions · artist profiles</div><h1>Showroom 3D</h1><p>Quản lý phòng độc lập theo từng kỷ lục gia: hồ sơ, ngành nghề, tác phẩm, ảnh chân dung và model 3D. Bản này lưu cấu hình trong trình duyệt để showroom cùng origin đọc được; chưa có backend hoặc phân quyền.</p></div><button class="button primary" type="button" data-open="showrooms">＋ Tạo phòng / hồ sơ</button></div>
+          <div class="kpi-grid" style="margin-bottom:13px"><article class="kpi"><div class="kpi-top"><span>Tổng phòng</span><span class="kpi-icon">◉</span></div><div class="kpi-value" id="showroomTotal">0</div><div class="kpi-note">Các phòng đã cấu hình</div></article><article class="kpi"><div class="kpi-top"><span>Đang công khai</span><span class="kpi-icon">✦</span></div><div class="kpi-value" id="showroomPublished">0</div><div class="kpi-note">Có hồ sơ và tác phẩm hiển thị</div></article><article class="kpi"><div class="kpi-top"><span>Đang soạn</span><span class="kpi-icon">◷</span></div><div class="kpi-value" id="showroomDrafts">0</div><div class="kpi-note">Chưa xuất hiện trong menu showroom</div></article><article class="kpi"><div class="kpi-top"><span>Ngành nghề</span><span class="kpi-icon">◇</span></div><div class="kpi-value" id="showroomDisciplines">0</div><div class="kpi-note">Nhóm ngành có phòng cấu hình</div></article></div>
+          <section class="panel table-panel"><div class="table-toolbar"><input class="input table-search" data-search-kind="showrooms" type="search" placeholder="Tìm phòng, kỷ lục gia, ngành nghề..." aria-label="Tìm showroom" /><select class="select" data-status-kind="showrooms" aria-label="Lọc trạng thái showroom"><option value="">Mọi trạng thái</option><option value="published">Đang công khai</option><option value="draft">Bản nháp</option></select></div><div class="table-meta">Phòng mới được tạo ở trạng thái nháp. Chỉ hồ sơ đã có tên, ngành nghề và ít nhất một tác phẩm hợp lệ mới được công khai.</div><div class="table-wrap" id="showroomsTable"></div></section>
+          <div class="summary-grid"><article class="summary-card"><strong>Hội họa & mỹ thuật</strong><p>Phòng đầu tiên đã có dữ liệu Đoàn Việt Tiến; có thể bổ sung tranh, tư liệu và model riêng.</p></article><article class="summary-card"><strong>Khoa học · thể thao · văn hóa</strong><p>Đã tạo sẵn phòng nháp theo ngành. Nhập tên và dữ liệu được xác minh trước khi xuất bản.</p></article><article class="summary-card"><strong>Đổi phòng trong showroom</strong><p>Phòng công khai sẽ xuất hiện trong menu chọn phòng trên trang 3D. Cấu hình lưu trong localStorage của trình duyệt.</p></article></div>
+        </section>
+
         <section class="page" id="view-media" data-label="Kho nội dung & dung lượng">
           <div class="page-heading"><div><div class="eyebrow">Media library · storage</div><h1>Kho nội dung & dung lượng</h1><p>Quản lý ảnh chân dung, cúp, giấy chứng nhận, tài liệu và media đã duyệt.</p></div><button class="button primary" id="chooseMediaFiles" type="button">＋ Chọn tệp demo</button><input id="mediaFilePicker" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx" hidden /></div>
           <div class="usage-layout">
@@ -410,7 +419,7 @@
   <div class="modal-backdrop" id="entityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-head"><h2 id="modalTitle">Tạo mới</h2><button class="modal-close" id="modalClose" type="button" aria-label="Đóng">×</button></div>
-      <div class="modal-body"><form id="entityForm"><div class="form-grid" id="formFields"></div><div class="modal-foot"><small>Preview only · không gửi dữ liệu lên server</small><div class="modal-foot-actions"><button class="button" id="modalCancel" type="button">Hủy</button><button class="button primary" type="submit">Lưu bản xem trước</button></div></div></form></div>
+      <div class="modal-body"><form id="entityForm"><div class="form-grid" id="formFields"></div><div class="modal-foot"><small id="modalStorageNote">Preview only · không gửi dữ liệu lên server</small><div class="modal-foot-actions"><button class="button" id="modalCancel" type="button">Hủy</button><button class="button primary" type="submit">Lưu bản xem trước</button></div></div></form></div>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -428,10 +437,25 @@
       const labels = {
         dashboard: "Tổng quan", schedule: "Lịch trình", records: "Hồ sơ kỷ lục gia",
         approvals: "Yêu cầu duyệt", accounts: "Tài khoản & phân quyền", products: "Sản phẩm",
-        categories: "Danh mục", media: "Kho nội dung & dung lượng", website: "Quản trị website",
+        categories: "Danh mục", showrooms: "Showroom 3D", media: "Kho nội dung & dung lượng", website: "Quản trị website",
         roles: "Vai trò & quyền hạn"
       };
-      const state = { records: [], accounts: [], products: [], categories: categories.map((name,index) => ({ id: "cat-" + index, name, order: index + 1, description: "Danh mục khởi tạo theo yêu cầu." })), productCategories: ["Chân dung ngược kính","Trừu tượng kỷ lục","Tranh phong cảnh & Hoa","GAB Gift & Bản quyền"].map((name,index) => ({ id: "product-cat-" + index, name, order: index + 1, description: "Danh mục từ catalog GAB Trading." })), events: [], approvals: [], files: [] };
+      let showroomLoadError = "";
+      function readShowroomRooms() {
+        try {
+          const stored = localStorage.getItem(window.GAB_SHOWROOM_DATA.storageKey);
+          if (!stored) return JSON.parse(JSON.stringify(window.GAB_SHOWROOM_DATA.defaultRooms));
+          const rooms = JSON.parse(stored);
+          if (!Array.isArray(rooms)) throw new TypeError("Showroom settings must be an array.");
+          const defaults = new Map(window.GAB_SHOWROOM_DATA.defaultRooms.map(room=>[room.id,room]));
+          return rooms.map(room=>({ ...(defaults.get(room.id)||{}), ...room }));
+        } catch (error) {
+          console.error("Could not read showroom configuration:", error);
+          showroomLoadError = "Không đọc được cấu hình showroom đã lưu; đang dùng dữ liệu mặc định.";
+          return JSON.parse(JSON.stringify(window.GAB_SHOWROOM_DATA.defaultRooms));
+        }
+      }
+      const state = { records: [], accounts: [], products: [], showrooms: readShowroomRooms(), categories: categories.map((name,index) => ({ id: "cat-" + index, name, order: index + 1, description: "Danh mục khởi tạo theo yêu cầu." })), productCategories: ["Chân dung ngược kính","Trừu tượng kỷ lục","Tranh phong cảnh & Hoa","GAB Gift & Bản quyền"].map((name,index) => ({ id: "product-cat-" + index, name, order: index + 1, description: "Danh mục từ catalog GAB Trading." })), events: [], approvals: [], files: [] };
       const views = Object.keys(labels);
       let activeForm = "";
       let editingId = null;
@@ -467,6 +491,15 @@
           ["name","Tên danh mục","text",true],["order","Thứ tự hiển thị","number",true],
           ["description","Mô tả ngắn","textarea",false]
         ] },
+        showrooms: { title: "Phòng showroom & hồ sơ kỷ lục gia", fields: [
+          ["name","Họ và tên kỷ lục gia","text",true],["discipline","Ngành nghề / lĩnh vực","text",true],
+          ["role","Chức danh / danh hiệu","text",true],["roomTitle","Tên phòng triển lãm","text",true],
+          ["theme","Phong cách không gian","showroomTheme",true],
+          ["portraitUrl","Đường dẫn ảnh chân dung","text",false],["modelUrl","Đường dẫn model GLB (nếu có)","text",false],
+          ["recordTitle","Tên kỷ lục / thành tựu","text",true],["biography","Mô tả hồ sơ / nội dung giới thiệu","textarea",true],
+          ["artworksText","Tác phẩm — mỗi dòng: Tên | Danh mục | Mô tả | Chất liệu | URL ảnh","artworks",true],
+          ["status","Trạng thái showroom","showroomStatus",true]
+        ] },
         productCategories: { title: "Danh mục sản phẩm", fields: [
           ["name","Tên danh mục sản phẩm","text",true],["order","Thứ tự hiển thị","number",true],
           ["description","Mô tả ngắn","textarea",false]
@@ -477,6 +510,7 @@
         accounts: { headers: ["Tài khoản","Email","Vai trò","Hồ sơ liên kết","Trạng thái","Thao tác"], empty: "Chưa có tài khoản trong phiên preview", detail: "Danh sách thật và trạng thái duyệt sẽ được đồng bộ từ hệ thống lõi." },
         products: { headers: ["Sản phẩm","Danh mục","Giá tham khảo","Chủ sở hữu","Trạng thái","Thao tác"], empty: "Chưa có sản phẩm trong phiên preview", detail: "Sản phẩm mới sẽ ở trạng thái nháp/chờ duyệt; chưa thể xuất bản thật." },
         categories: { headers: ["Danh mục","Thứ tự","Mô tả","Hồ sơ liên kết","Thao tác"], empty: "Chưa có danh mục", detail: "Danh mục khởi tạo theo các nhóm trong ảnh tham chiếu." },
+        showrooms: { headers: ["Phòng / kỷ lục gia","Ngành nghề","Hồ sơ & tác phẩm","Trạng thái","Thao tác"], empty: "Chưa có phòng showroom", detail: "Tạo phòng mới để quản lý chi tiết từng kỷ lục gia và bộ sưu tập." },
         productCategories: { headers: ["Danh mục sản phẩm","Thứ tự","Mô tả","Sản phẩm liên kết","Thao tác"], empty: "Chưa có danh mục sản phẩm", detail: "Tạo danh mục thương mại để gắn cho từng sản phẩm." },
         approvals: { headers: ["Loại yêu cầu","Người gửi","Đối tượng","Ngày gửi","Trạng thái","Thao tác"], empty: "Không có yêu cầu mới trong phiên preview", detail: "Hàng đợi sẽ hiển thị yêu cầu cập nhật hồ sơ, tài khoản và sản phẩm khi kết nối API." },
         media: { headers: ["Tệp","Loại","Dung lượng","Nguồn","Hồ sơ liên kết","Trạng thái"], empty: "Chưa chọn tệp nào", detail: "Tệp chọn trong bản preview chỉ được ghi nhận tên và kích thước trong bộ nhớ phiên." }
@@ -532,6 +566,12 @@
           if (kind === "products") return `<tr><td><div class="person-cell"><span class="mini-avatar">◇</span><strong>${escapeHtml(row.name)}</strong></div></td><td>${escapeHtml(row.category)}</td><td>${row.price ? escapeHtml(new Intl.NumberFormat("vi-VN").format(Number(row.price))) + " ₫" : "—"}</td><td>${escapeHtml(row.owner || "—")}</td><td>${statusBadge(row.status)}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
           if (kind === "categories") return `<tr><td><strong>${escapeHtml(row.name)}</strong></td><td>${escapeHtml(row.order)}</td><td>${escapeHtml(row.description || "—")}</td><td>${state.records.filter(record => record.category === row.name).length}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
           if (kind === "productCategories") return `<tr><td><strong>${escapeHtml(row.name)}</strong></td><td>${escapeHtml(row.order)}</td><td>${escapeHtml(row.description || "—")}</td><td>${state.products.filter(product => product.category === row.name).length}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
+          if (kind === "showrooms") {
+            const preview = row.status === "published" && row.name && row.artworks && row.artworks.length
+              ? `<a class="button small" target="_blank" rel="noopener" href="../showroom-viet-tien.html?room=${encodeURIComponent(row.id)}">Mở phòng ↗</a>`
+              : "";
+            return `<tr><td><div class="person-cell"><span class="mini-avatar">◉</span><span><strong>${escapeHtml(row.roomTitle || "Phòng chưa đặt tên")}</strong><small>${escapeHtml(row.name || "Chưa gắn hồ sơ")} · ${escapeHtml(row.role || "Chưa có chức danh")}</small></span></div></td><td>${escapeHtml(row.discipline || "—")}</td><td>${escapeHtml(row.recordTitle || "Chưa nhập thành tựu")} · ${Array.isArray(row.artworks) ? row.artworks.length : 0} tác phẩm</td><td>${statusBadge(row.status)}</td><td><div class="row-actions">${preview}${actionButtons(kind,row.id)}</div></td></tr>`;
+          }
           if (kind === "approvals") return `<tr><td>${escapeHtml(row.type)}</td><td>${escapeHtml(row.sender)}</td><td>${escapeHtml(row.subject)}</td><td>${escapeHtml(row.date)}</td><td>${statusBadge(row.status)}</td><td><div class="row-actions"><button class="button small" type="button" data-approve-id="${escapeHtml(row.id)}">Duyệt</button><button class="button small danger" type="button" data-reject-id="${escapeHtml(row.id)}">Từ chối</button></div></td></tr>`;
           if (kind === "media") return `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.type)}</td><td>${formatBytes(row.size)}</td><td>${escapeHtml(row.source || "Phiên UI")}</td><td>${escapeHtml(row.relatedName || "—")}</td><td>${statusBadge("draft")}</td></tr>`;
           return "";
@@ -584,10 +624,15 @@
         document.getElementById("notificationCount").textContent = `${notifications.length} sự kiện`;
         document.getElementById("notificationList").innerHTML = notifications.length ? notifications.slice(0,4).map(item => `<div class="notification-item"><i class="notification-bullet"></i><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div><time>${escapeHtml(item.date)}</time></div>`).join("") : `<div class="empty-note">Chưa có hoạt động nào trong phiên UI.<br />Khi kết nối hệ thống, yêu cầu mới và thay đổi sẽ hiển thị tại đây.</div>`;
         document.getElementById("eventSummary").textContent = state.events.length ? `${state.events.length} lịch trong bộ nhớ phiên` : "Chưa có lịch trong phiên UI";
+        const publishedRooms = state.showrooms.filter(room => room.status === "published" && room.name && room.artworks && room.artworks.length);
+        document.getElementById("showroomTotal").textContent = state.showrooms.length;
+        document.getElementById("showroomPublished").textContent = publishedRooms.length;
+        document.getElementById("showroomDrafts").textContent = state.showrooms.length - publishedRooms.length;
+        document.getElementById("showroomDisciplines").textContent = new Set(state.showrooms.map(room => room.discipline).filter(Boolean)).size;
       }
       function renderAll() {
         populateFilters();
-        ["records","accounts","products","categories","productCategories","approvals"].forEach(renderTable);
+        ["records","accounts","products","categories","productCategories","showrooms","approvals"].forEach(renderTable);
         renderMedia();
         updateCounts();
         renderCalendar();
@@ -638,7 +683,10 @@
       function renderField(field, currentValue) {
         const [name,label,type,required] = field;
         const value = currentValue == null ? "" : currentValue;
-        if(type==="textarea") return `<div class="form-field full"><label for="field-${name}">${label}</label><textarea class="textarea" id="field-${name}" name="${name}" placeholder="Nhập ${escapeHtml(label.toLocaleLowerCase("vi"))}...">${escapeHtml(value)}</textarea></div>`;
+        if(type==="textarea"||type==="artworks") {
+          const placeholder=type==="artworks"?"Ví dụ: Chân dung nghệ thuật | Hội họa | Tác phẩm sơn dầu trên kính | Sơn dầu · kính | https://example.com/anh.jpg":"Nhập "+label.toLocaleLowerCase("vi")+"...";
+          return `<div class="form-field full"><label for="field-${name}">${label}${required?" *":""}</label><textarea class="textarea" id="field-${name}" name="${name}" placeholder="${escapeHtml(placeholder)}" ${required?"required":""} ${type==="artworks"?'rows="8"':''}>${escapeHtml(value)}</textarea></div>`;
+        }
         if(type==="file") return `<div class="form-field full"><label for="field-${name}">${label}</label><div class="upload-box"><input id="field-${name}" name="${name}" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx" /><small>Chọn tệp để xem trước tên và dung lượng. Bản này không upload lên máy chủ.</small></div></div>`;
         let control;
         if(type==="select") control=`<select class="select" id="field-${name}" name="${name}" ${required?"required":""}>${state.categories.map(category=>`<option ${value===category.name?"selected":""}>${escapeHtml(category.name)}</option>`).join("")}</select>`;
@@ -648,6 +696,8 @@
         else if(type==="accountStatus") { const opts=[["pending","Chờ duyệt"],["approved","Đã duyệt"],["suspended","Khóa tài khoản"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
         else if(type==="productStatus") { const opts=[["draft","Bản nháp"],["review","Chờ duyệt"],["published","Đang bán"],["archived","Thu hồi"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
         else if(type==="eventType") { const opts=["Lễ vinh danh","Sự kiện","Hội thảo","Hạn duyệt","Lịch xuất bản"];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(option=>`<option ${value===option?"selected":""}>${option}</option>`).join("")}</select>`; }
+        else if(type==="showroomStatus") { const opts=[["draft","Bản nháp"],["published","Công khai trong showroom"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
+        else if(type==="showroomTheme") { const opts=[["art","Hội họa · tông vàng ấm"],["science","Khoa học · xanh lam"],["sports","Thể thao · xanh navy"],["culture","Văn hóa · đỏ trầm"],["community","Cộng đồng · xanh lá"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
         else control=`<input class="input" id="field-${name}" name="${name}" type="${type}" value="${escapeHtml(value)}" ${required?"required":""} ${type==="number"&&name==="price"?'min="0"':''} />`;
         return `<div class="form-field"><label for="field-${name}">${label}${required?" *":""}</label>${control}</div>`;
       }
@@ -656,8 +706,14 @@
         if(!forms[kind]) return;
         activeForm=kind;editingId=item?item.id:null;
         const config=forms[kind];
+        const formItem=item && kind==="showrooms"
+          ? { ...item, artworksText: (item.artworks || []).map(artwork => [artwork.title,artwork.category,artwork.description,artwork.medium,artwork.image].join(" | ")).join("\n") }
+          : item;
         document.getElementById("modalTitle").textContent=(item?"Chỉnh sửa · ":"Tạo mới · ")+config.title;
-        document.getElementById("formFields").innerHTML=config.fields.map(field=>renderField(field,item?item[field[0]]:null)).join("");
+        document.getElementById("formFields").innerHTML=config.fields.map(field=>renderField(field,formItem?formItem[field[0]]:null)).join("");
+        document.getElementById("modalStorageNote").textContent=kind==="showrooms"
+          ?"Cấu hình được lưu trong trình duyệt, chưa gửi lên server"
+          :"Preview only · không gửi dữ liệu lên server";
         document.getElementById("entityModal").classList.add("open");
         document.getElementById("formFields").querySelector("input,select,textarea")?.focus();
       }
@@ -671,6 +727,41 @@
         const files=fileInput?Array.from(fileInput.files):[];
         const collectionKey=activeForm==="schedule"?"events":activeForm;
         const collection=state[collectionKey];
+        if(activeForm==="showrooms") {
+          const lines=String(data.artworksText||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+          const artworks=[];
+          for(let index=0;index<lines.length;index++) {
+            const fields=lines[index].split("|").map(field=>field.trim());
+            if(fields.length!==5||fields.some(field=>!field)) {
+              notify(`Dòng tác phẩm ${index+1} cần đủ 5 phần, ngăn cách bằng dấu |.`);
+              return;
+            }
+            const [title,category,description,medium,image]=fields;
+            artworks.push({title,category,description,medium,image});
+          }
+          if(!artworks.length) {
+            notify("Cần thêm ít nhất một tác phẩm trước khi lưu phòng.");
+            return;
+          }
+          data.artworks=artworks;
+          delete data.artworksText;
+          data.modelUrl=data.modelUrl.trim()||null;
+          for(const key of ["name","discipline","role","roomTitle","recordTitle","biography"]) data[key]=data[key].trim();
+          if(editingId&&data.status!=="published") {
+            const hasOtherPublicRoom=collection.some(room=>room.id!==editingId&&room.status==="published"&&room.name&&room.artworks&&room.artworks.length);
+            if(!hasOtherPublicRoom) {
+              notify("Không thể ẩn phòng công khai cuối cùng. Hãy xuất bản phòng khác trước.");
+              return;
+            }
+          }
+          if(!editingId&&data.status==="published") {
+            const hasPublicRoom=collection.some(room=>room.status==="published"&&room.name&&room.artworks&&room.artworks.length);
+            if(!hasPublicRoom&&data.name!=="Đoàn Việt Tiến") {
+              notify("Hãy giữ ít nhất một showroom công khai để trang 3D có phòng mặc định.");
+              return;
+            }
+          }
+        }
         if(activeForm==="records") {
           data.status=data.visibility==="review"?"review":"draft";
           delete data.visibility;
@@ -681,7 +772,12 @@
         delete data.productImage;
         const previous=editingId?collection.find(item=>item.id===editingId):null;
         if(previous)Object.assign(previous,data);
-        else collection.unshift({id:activeForm+"-"+Date.now(),...data});
+        else {
+          const newId=activeForm==="showrooms"
+            ? "showroom-"+data.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now()
+            : activeForm+"-"+Date.now();
+          collection.unshift({id:newId,...data});
+        }
         const savedItem=previous||collection[0];
         state.approvals=state.approvals.filter(approval=>approval.entityId!==savedItem.id);
         const needsApproval=(activeForm==="records"&&savedItem.status==="review")||(activeForm==="products"&&savedItem.status==="review")||(activeForm==="accounts"&&savedItem.status==="pending");
@@ -696,19 +792,51 @@
           relatedTo:activeForm==="records"?savedItem.id:null,relatedName:activeForm==="records"?savedItem.name:null,
           source:activeForm==="records"?"Minh chứng hồ sơ":activeForm==="products"?"Ảnh sản phẩm":"Phiên UI"
         }));
+        let showroomPersisted=true;
+        if(activeForm==="showrooms") {
+          try {
+            localStorage.setItem(window.GAB_SHOWROOM_DATA.storageKey,JSON.stringify(state.showrooms));
+          } catch(error) {
+            console.error("Could not save showroom configuration:",error);
+            showroomPersisted=false;
+          }
+        }
         renderAll();
-        const message=files.length?"Đã thêm dữ liệu preview và ghi nhận file. Chưa upload lên server.":"Đã cập nhật bản xem trước. Dữ liệu sẽ mất khi tải lại trang.";
+        const message=activeForm==="showrooms"
+          ?showroomPersisted?"Đã lưu showroom trong trình duyệt. Mở lại trang 3D để xem cấu hình mới.":"Không lưu được showroom vào trình duyệt; thay đổi chỉ còn trong phiên hiện tại."
+          :files.length?"Đã thêm dữ liệu preview và ghi nhận file. Chưa upload lên server.":"Đã cập nhật bản xem trước. Dữ liệu sẽ mất khi tải lại trang.";
         closeForm();notify(message);
       }
       function removeItem(kind,id) {
         if(!Array.isArray(state[kind]))return;
+        if(kind==="showrooms") {
+          const room=state.showrooms.find(item=>item.id===id);
+          const anotherPublicRoom=state.showrooms.some(item=>item.id!==id&&item.status==="published"&&item.name&&item.artworks&&item.artworks.length);
+          if(room&&room.status==="published"&&!anotherPublicRoom) {
+            notify("Không thể gỡ phòng công khai cuối cùng.");
+            return;
+          }
+          if(!window.confirm("Gỡ phòng showroom này khỏi cấu hình trình duyệt?"))return;
+        }
         if(kind==="productCategories") {
           const category=state.productCategories.find(item=>item.id===id);
           if(category&&state.products.some(product=>product.category===category.name)){notify("Chuyển sản phẩm sang danh mục khác trước khi gỡ.");return;}
         }
         state[kind]=state[kind].filter(item=>item.id!==id);
         if(kind==="records")state.files=state.files.filter(file=>file.relatedTo!==id);
-        renderAll();notify("Đã gỡ khỏi danh sách preview của phiên này.");
+        let showroomPersisted=true;
+        if(kind==="showrooms") {
+          try {
+            localStorage.setItem(window.GAB_SHOWROOM_DATA.storageKey,JSON.stringify(state.showrooms));
+          } catch(error) {
+            console.error("Could not save showroom configuration:",error);
+            showroomPersisted=false;
+          }
+        }
+        renderAll();
+        notify(kind==="showrooms"
+          ?showroomPersisted?"Đã gỡ phòng khỏi cấu hình đã lưu.":"Đã gỡ trong phiên UI nhưng không lưu được thay đổi vào trình duyệt."
+          :"Đã gỡ khỏi danh sách preview của phiên này.");
       }
       function resolveApproval(id,approved) {
         const approval=state.approvals.find(item=>item.id===id);
@@ -761,6 +889,7 @@
       const hash=location.hash.slice(1);
       renderAll();
       setView(labels[hash]?hash:"dashboard");
+      if(showroomLoadError)notify(showroomLoadError);
     })();
   </script>
 </body>
