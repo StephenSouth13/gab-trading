@@ -8,7 +8,6 @@
   <link rel="icon" type="image/png" href="logo/logo.png" />
   <link rel="preconnect" href="https://cdn.babylonjs.com" />
   <link rel="preconnect" href="https://imagevietnam.vnanet.vn" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
@@ -17,7 +16,7 @@
       --muted: #aaa69d;
       --glass: rgba(15, 16, 16, .74);
       --stroke: rgba(240, 232, 214, .18);
-      font-family: "DM Sans", sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
       background: #090a0b;
       color: var(--ivory);
     }
@@ -29,13 +28,14 @@
     #renderCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
     .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 47%, rgba(3,4,5,.3) 100%); }
     .topbar {
-      position: fixed; z-index: 4; left: 0; right: 0; top: 0;
+      position: fixed; z-index: 20; left: 0; right: 0; top: 0; height: 72px;
       display: flex; justify-content: space-between; align-items: center; gap: 18px;
-      padding: max(20px, env(safe-area-inset-top)) 30px 18px;
-      background: linear-gradient(180deg, rgba(7,8,9,.78), transparent);
+      padding: env(safe-area-inset-top) 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(8,14,25,.86); backdrop-filter: blur(18px);
       pointer-events: none;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; pointer-events: auto; }
     .brand img { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }
     .brand-name { font-size: 10px; font-weight: 700; letter-spacing: .2em; }
     .brand-sub { margin-top: 4px; color: #b0a998; font-size: 9px; letter-spacing: .12em; }
@@ -44,7 +44,7 @@
       min-height: 39px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       color: #e7e0d3; background: var(--glass); border: 1px solid var(--stroke);
       backdrop-filter: blur(14px); cursor: pointer; font-size: 10px; font-weight: 600; letter-spacing: .08em;
-      transition: background .2s, border-color .2s, color .2s;
+      transition: background .2s, border-color .2s, color .2s; white-space: nowrap;
     }
     .glass-button:hover { border-color: rgba(215,188,131,.7); color: var(--gold); }
     .glass-button:disabled { opacity: .46; cursor: not-allowed; }
@@ -65,7 +65,7 @@
     .intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .intro-card { width: min(570px, 100%); text-align: center; }
     .intro-kicker { color: var(--gold); font-size: 9px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
-    .intro h1 { margin: 17px 0 14px; font: 500 clamp(43px, 8vw, 76px)/1.02 "Playfair Display", Georgia, serif; letter-spacing: -.045em; }
+    .intro h1 { margin: 17px 0 14px; font: 600 clamp(43px, 8vw, 76px)/1.02 "Segoe UI", Arial, sans-serif; letter-spacing: -.045em; }
     .intro p { max-width: 430px; margin: 0 auto; color: #c3beb4; font-size: 12px; line-height: 1.8; }
     .enter-button {
       min-height: 48px; margin: 25px auto 0; padding: 0 20px; display: inline-flex; align-items: center; gap: 18px;
@@ -124,7 +124,7 @@
     .focus-card.open { opacity: 1; visibility: visible; transform: translateY(-50%) translateX(0); }
     .focus-close { position: absolute; top: 9px; right: 10px; width: 28px; height: 28px; padding: 0; background: transparent; border: 1px solid var(--stroke); cursor: pointer; }
     .focus-kicker { color: var(--gold); font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
-    .focus-card h2 { margin: 11px 26px 8px 0; font: 500 25px/1.1 "Playfair Display", Georgia, serif; }
+    .focus-card h2 { margin: 11px 26px 8px 0; font: 600 25px/1.1 "Segoe UI", Arial, sans-serif; }
     .focus-card p { margin: 0; color: #b9b3a8; font-size: 10px; line-height: 1.7; }
     .focus-meta { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--stroke); color: #d1c5ad; font-size: 9px; line-height: 1.6; }
     .toast {
@@ -139,15 +139,17 @@
     }
     .load-error.show { display: grid; }
     .load-error div { max-width: 480px; }
-    .load-error h2 { font: 500 32px "Playfair Display", Georgia, serif; }
+    .load-error h2 { font: 600 32px "Segoe UI", Arial, sans-serif; }
     .load-error p { color: #aaa69d; font-size: 12px; line-height: 1.8; }
     @media (max-width: 700px) {
-      .topbar { padding: max(14px, env(safe-area-inset-top)) 14px 12px; }
-      .brand img { width: 32px; height: 32px; }
-      .brand-name { font-size: 8px; }
-      .brand-sub { font-size: 7px; }
+      .topbar { height: 64px; padding: env(safe-area-inset-top) 14px 0; }
+      .brand img { width: 38px; height: 38px; }
+      .brand-name { font-size: 9px; }
+      .brand-sub { font-size: 8px; }
       .glass-button { min-height: 35px; padding: 0 9px; font-size: 8px; }
       .topbar-actions { gap: 5px; }
+      .topbar-actions .glass-button { width: 36px; min-width: 36px; padding: 0; }
+      .topbar-actions .glass-button span { display: none; }
       .status-pill { top: 68px; font-size: 7px; }
       .bottom-hint { bottom: max(18px, env(safe-area-inset-bottom)); font-size: 7px; padding: 9px 10px; }
       .joystick { display: block; }
@@ -159,7 +161,12 @@
       .intro-hint { line-height: 1.7; }
     }
     @media (max-width: 380px) {
-      .brand-sub { display: none; }
+      .brand-sub { display: block; font-size: 7px; letter-spacing: .04em; }
+      .brand img { width: 32px; height: 32px; }
+      .brand { gap: 7px; }
+      .topbar { gap: 8px; padding-left: 10px; padding-right: 10px; }
+      .glass-button { padding: 0 7px; font-size: 7px; }
+      .topbar-actions { gap: 4px; }
       .topbar-actions .glass-button { padding: 0 7px; }
       .bottom-hint { bottom: 125px; }
     }
@@ -170,14 +177,14 @@
   <canvas id="renderCanvas" aria-label="Không gian triển lãm 3D tương tác. Kéo để nhìn quanh, dùng W A S D để đi."></canvas>
   <div class="vignette" aria-hidden="true"></div>
   <header class="topbar">
-    <div class="brand">
+    <a class="brand" href="index.html" title="Quay về website GAB" aria-label="Quay về website GAB">
       <img src="logo/logo.png" alt="" />
-      <div><div class="brand-name">GAB · ART SPACE</div><div class="brand-sub">Triển lãm Đoàn Việt Tiến</div></div>
-    </div>
+      <div><div class="brand-name">GAB · ART SPACE</div><div class="brand-sub">← VỀ WEBSITE GAB</div></div>
+    </a>
     <div class="topbar-actions">
       <button class="glass-button" id="lightButton" type="button" aria-label="Đổi ánh sáng">◐ <span>ÁNH SÁNG</span></button>
       <button class="glass-button" id="homeButton" type="button" aria-label="Về vị trí bắt đầu">⌂ <span>VỊ TRÍ ĐẦU</span></button>
-      <button class="glass-button vr-button" id="vrButton" type="button">◉ <span>VÀO VR</span></button>
+      <button class="glass-button vr-button" id="vrButton" type="button" aria-label="Vào hoặc thoát chế độ VR">◉ <span>VÀO VR</span></button>
     </div>
   </header>
   <div class="status-pill"><span class="status-light"></span><span id="statusText">ĐANG DỰNG KHÔNG GIAN 3D</span></div>
@@ -212,6 +219,7 @@
   <div class="load-error" id="loadError"><div><h2>Chưa dựng được phòng tranh</h2><p id="loadErrorText">Không tải được thư viện 3D. Kiểm tra kết nối internet rồi tải lại trang.</p><button class="glass-button" onclick="location.reload()">TẢI LẠI</button></div></div>
 
   <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
   <script>
     (() => {
       "use strict";
@@ -260,6 +268,17 @@
           image: "https://imagevietnam.vnanet.vn//MediaUpload/Org/2026/02/06/doanviettien16-9-21-13.jpg"
         }
       ];
+
+      const artistProfiles = [{
+        id: "doan-viet-tien",
+        name: "Đoàn Việt Tiến",
+        role: "HỌA SĨ · KỶ LỤC GIA THẾ GIỚI",
+        portraitUrl: "record/evidence/doan-viet-tien-avatar.webp",
+        modelUrl: null,
+        modelScale: 1,
+        modelPosition: [0, .76, 4]
+      }];
+      const activeArtist = artistProfiles[0];
 
       const canvas = document.getElementById("renderCanvas");
       const statusText = document.getElementById("statusText");
@@ -356,11 +375,11 @@
         }
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#e9dcc2";
-        ctx.font = "600 32px Georgia";
+        ctx.font = "700 32px Arial, 'Segoe UI', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("ĐOÀN VIỆT TIẾN", 384, 825);
         ctx.fillStyle = "#d4bb85";
-        ctx.font = "20px sans-serif";
+        ctx.font = "600 20px Arial, 'Segoe UI', sans-serif";
         ctx.fillText(art.title.toLocaleUpperCase("vi"), 384, 865, 650);
         texture.update();
         posterTextureCache.set(art.image, texture);
@@ -376,13 +395,13 @@
         const frameMat = material("frame-bronze-" + index, "#8d7046", .27);
         const darkMat = material("frame-inner-" + index, "#171511", .5);
         const frame = box("frame-" + index, { width: 3.25, height: 4.35, depth: .22 }, BABYLON.Vector3.Zero(), frameMat, root);
-        frame.metadata = { artworkIndex: index % artworkData.length };
+        frame.metadata = { artworkIndex: index % artworkData.length, artistId: art.artistId || activeArtist.id };
         box("mat-" + index, { width: 3.08, height: 4.18, depth: .025 }, new BABYLON.Vector3(0, 0, .125), darkMat, root);
 
         const picture = BABYLON.MeshBuilder.CreatePlane("painting-" + index, { width: 2.88, height: 3.82 }, scene);
         picture.parent = root;
         picture.position.set(0, .12, .148);
-        picture.metadata = { artworkIndex: index % artworkData.length };
+        picture.metadata = { artworkIndex: index % artworkData.length, artistId: art.artistId || activeArtist.id };
         const pictureMaterial = new BABYLON.StandardMaterial("painting-material-" + index, scene);
         pictureMaterial.backFaceCulling = false;
         pictureMaterial.specularColor = new BABYLON.Color3(.12, .1, .07);
@@ -413,11 +432,11 @@
         ctx.fillStyle = "#191711";
         ctx.fillRect(0, 0, 512, 96);
         ctx.fillStyle = "#d8c697";
-        ctx.font = "24px Georgia";
+        ctx.font = "600 24px Arial, 'Segoe UI', sans-serif";
         ctx.textAlign = "left";
         ctx.fillText(art.title, 20, 43, 470);
         ctx.fillStyle = "#a89a7b";
-        ctx.font = "14px sans-serif";
+        ctx.font = "14px Arial, 'Segoe UI', sans-serif";
         ctx.fillText(art.category.toLocaleUpperCase("vi"), 20, 72);
         plaqueTexture.update();
         const plaque = BABYLON.MeshBuilder.CreatePlane("plaque-" + index, { width: 3.2, height: .6 }, scene);
@@ -444,6 +463,36 @@
         lights.push(spot);
       }
 
+      function makePortalSign(name, title, subtitle, position, rotationY, isExit) {
+        const texture = new BABYLON.DynamicTexture(name + "-texture", { width: 1024, height: 256 }, scene, true);
+        const context = texture.getContext();
+        context.fillStyle = "#15140f";
+        context.fillRect(0, 0, 1024, 256);
+        context.strokeStyle = "#b99b62";
+        context.lineWidth = 8;
+        context.strokeRect(12, 12, 1000, 232);
+        context.fillStyle = "#f0dfb8";
+        context.textAlign = "center";
+        context.font = "700 64px Arial, 'Segoe UI', sans-serif";
+        context.fillText(title, 512, 108, 940);
+        context.fillStyle = "#ccb986";
+        context.font = "600 34px Arial, 'Segoe UI', sans-serif";
+        context.fillText(subtitle, 512, 178, 940);
+        texture.update();
+
+        const sign = BABYLON.MeshBuilder.CreatePlane(name, { width: 4.4, height: 1.1 }, scene);
+        sign.position.set(position[0], position[1], position[2]);
+        sign.rotation.y = rotationY;
+        if (isExit) sign.scaling.x = -1;
+        const signMaterial = new BABYLON.StandardMaterial(name + "-material", scene);
+        signMaterial.diffuseTexture = texture;
+        signMaterial.emissiveColor = new BABYLON.Color3(.34, .27, .16);
+        signMaterial.backFaceCulling = false;
+        sign.material = signMaterial;
+        sign.metadata = isExit ? { exitPortal: true } : { entryPortal: true };
+        return sign;
+      }
+
       function createRoom() {
         const wallMat = material("warm-limestone", "#3b352b", .88);
         const backMat = material("far-wall", "#302c24", .92);
@@ -462,13 +511,32 @@
         leftWall.checkCollisions = true;
         const rightWall = box("right-gallery-wall", { width: .5, height: 8.5, depth: 34 }, new BABYLON.Vector3(13, 4.2, 1), wallMat);
         rightWall.checkCollisions = true;
-        const backWall = box("end-gallery-wall", { width: 26, height: 8.5, depth: .5 }, new BABYLON.Vector3(0, 4.2, 18), backMat);
-        backWall.checkCollisions = true;
+        const endWallLeft = box("end-gallery-wall-left", { width: 10, height: 8.5, depth: .5 }, new BABYLON.Vector3(-8, 4.2, 18), backMat);
+        endWallLeft.checkCollisions = true;
+        const endWallRight = box("end-gallery-wall-right", { width: 10, height: 8.5, depth: .5 }, new BABYLON.Vector3(8, 4.2, 18), backMat);
+        endWallRight.checkCollisions = true;
+        const exitLintel = box("exit-lintel", { width: 6, height: 2.2, depth: .5 }, new BABYLON.Vector3(0, 7.35, 18), backMat);
+        exitLintel.checkCollisions = true;
         const entryLeft = box("entry-left", { width: 10, height: 8.5, depth: .5 }, new BABYLON.Vector3(-8, 4.2, -16), backMat);
         entryLeft.checkCollisions = true;
         const entryRight = box("entry-right", { width: 10, height: 8.5, depth: .5 }, new BABYLON.Vector3(8, 4.2, -16), backMat);
         entryRight.checkCollisions = true;
         box("entry-lintel", { width: 6, height: 2.2, depth: .5 }, new BABYLON.Vector3(0, 7.35, -16), backMat);
+        const portalTrim = material("portal-trim", "#927548", .28);
+        [
+          ["entry-frame-left", -3, -15.68],
+          ["entry-frame-right", 3, -15.68],
+          ["exit-frame-left", -3, 17.68],
+          ["exit-frame-right", 3, 17.68]
+        ].forEach(([name, x, z]) => {
+          box(name, { width: .14, height: 6.2, depth: .18 }, new BABYLON.Vector3(x, 3.1, z), portalTrim);
+        });
+        box("entry-frame-top", { width: 6.1, height: .14, depth: .18 }, new BABYLON.Vector3(0, 6.2, -15.68), portalTrim);
+        box("exit-frame-top", { width: 6.1, height: .14, depth: .18 }, new BABYLON.Vector3(0, 6.2, 17.68), portalTrim);
+        box("entry-threshold", { width: 6, height: .08, depth: .45 }, new BABYLON.Vector3(0, .04, -15.65), portalTrim);
+        box("exit-threshold", { width: 6, height: .08, depth: .45 }, new BABYLON.Vector3(0, .04, 17.65), portalTrim);
+        makePortalSign("gallery-entry-sign", "LỐI VÀO", "GAB ART SPACE", [0, 5.45, -15.56], 0, false);
+        makePortalSign("gallery-exit-sign", "CỬA RA", "QUAY VỀ WEBSITE GAB", [0, 5.45, 17.5], Math.PI, true);
         const ceiling = box("gallery-ceiling", { width: 26, height: .4, depth: 34 }, new BABYLON.Vector3(0, 8.45, 1), ceilingMat);
         ceiling.checkCollisions = true;
 
@@ -502,7 +570,7 @@
           }
         }
 
-        const leftPositions = [-9, -2, 5, 12];
+        const leftPositions = [-13, -9, -2, 5, 12];
         leftPositions.forEach((z, slot) => {
           const index = artCount++ % artworkData.length;
           makeFrame(artworkData[index], index, new BABYLON.Vector3(-12.68, 3.65, z), Math.PI / 2);
@@ -514,7 +582,7 @@
           makeFrame(artworkData[index], index, new BABYLON.Vector3(12.68, 3.65, z), -Math.PI / 2);
           addSpot("right-art-light-" + slot, new BABYLON.Vector3(11.7, 6.7, z), new BABYLON.Vector3(0, -1, 0));
         });
-        [-7, 0, 7].forEach((x, slot) => {
+        [-7, 7].forEach((x, slot) => {
           const index = artCount++ % artworkData.length;
           makeFrame(artworkData[index], index, new BABYLON.Vector3(x, 3.65, 17.68), Math.PI);
           addSpot("end-art-light-" + slot, new BABYLON.Vector3(x, 6.7, 16.8), new BABYLON.Vector3(0, -1, 0));
@@ -545,104 +613,262 @@
         lights.push(entryLight);
       }
 
-      function createArtistStatue() {
+      function createArtistStatue(artist) {
         const centerZ = 4;
-        const bronze = material("artist-bronze", "#927548", .38);
+        const sculptMaterial = (name, color, roughness, specular) => {
+          const mat = new BABYLON.StandardMaterial(name, scene);
+          mat.diffuseColor = BABYLON.Color3.FromHexString(color);
+          mat.ambientColor = mat.diffuseColor.scale(.34);
+          const fill = name.includes("skin") ? .16 : name.includes("suit") ? .045 : .025;
+          mat.emissiveColor = mat.diffuseColor.scale(fill);
+          mat.specularColor = new BABYLON.Color3(specular, specular * .92, specular * .82);
+          mat.specularPower = Math.max(12, 72 * (1 - roughness));
+          mat.backFaceCulling = false;
+          return mat;
+        };
+        const skin = sculptMaterial("artist-skin", "#c99372", .72, .22);
+        const skinLight = sculptMaterial("artist-skin-highlight", "#d9a987", .65, .24);
+        const skinShadow = sculptMaterial("artist-skin-shadow", "#805943", .78, .12);
+        const suit = sculptMaterial("artist-tailored-suit", "#141a2b", .82, .16);
+        const lapel = sculptMaterial("artist-suit-lapel", "#202941", .76, .18);
+        const shirt = sculptMaterial("artist-white-shirt", "#eee8dc", .58, .2);
+        const tie = sculptMaterial("artist-patterned-tie", "#263450", .62, .18);
+        const hair = sculptMaterial("artist-combed-hair", "#211a17", .34, .3);
+        const hairGlint = sculptMaterial("artist-hair-strands", "#49352a", .38, .32);
+        const faceMaterial = sculptMaterial("artist-face-material", "#ffffff", .72, .2);
+        faceMaterial.diffuseColor = BABYLON.Color3.White();
+        faceMaterial.emissiveColor = new BABYLON.Color3(.12, .085, .065);
         const deepBronze = material("artist-shadow-bronze", "#443522", .46);
-        const dark = material("artist-hair", "#211e19", .82);
         const gold = material("artist-plaque-gold", "#b08d54", .25);
+        const statueRoot = new BABYLON.TransformNode("artist-statue-root", scene);
+        statueRoot.scaling.set(1.08, 1.08, 1.08);
+        const tagArtist = (mesh, bustPart) => {
+          mesh.metadata = { artist: true, artistId: artist.id };
+          if (bustPart !== false) mesh.parent = statueRoot;
+          return mesh;
+        };
+        const ellipsoid = (name, size, position, mat, segments) => {
+          const mesh = BABYLON.MeshBuilder.CreateSphere(name, { diameter: 1, segments: segments || 24 }, scene);
+          mesh.scaling.set(size[0], size[1], size[2]);
+          mesh.position.set(position[0], position[1], position[2]);
+          mesh.material = mat;
+          return tagArtist(mesh);
+        };
+        const tube = (name, points, radius, mat) => {
+          const mesh = BABYLON.MeshBuilder.CreateTube(name, { path: points, radius, tessellation: 8, cap: BABYLON.Mesh.CAP_ALL }, scene);
+          mesh.material = mat;
+          return tagArtist(mesh);
+        };
+        const panel = (name, points, mat) => {
+          const mesh = new BABYLON.Mesh(name, scene);
+          const positions = points.reduce((all, point) => all.concat(point), []);
+          const indices = [];
+          for (let index = 1; index < points.length - 1; index++) indices.push(0, index, index + 1);
+          const normals = [];
+          BABYLON.VertexData.ComputeNormals(positions, indices, normals);
+          const vertexData = new BABYLON.VertexData();
+          vertexData.positions = positions;
+          vertexData.indices = indices;
+          vertexData.normals = normals;
+          vertexData.applyToMesh(mesh);
+          mesh.material = mat;
+          return tagArtist(mesh);
+        };
+        const loft = (name, rings, mat, segments, textured) => {
+          const positions = [];
+          const indices = [];
+          const uvs = [];
+          rings.forEach((ring, ringIndex) => {
+            for (let segment = 0; segment < segments; segment++) {
+              const angle = segment / segments * Math.PI * 2;
+              positions.push(
+                Math.sin(angle) * ring.width,
+                ring.y,
+                ring.z - Math.cos(angle) * ring.depth
+              );
+              if (textured) uvs.push((segment / segments + .5) % 1, ringIndex / (rings.length - 1));
+            }
+          });
+          for (let ringIndex = 0; ringIndex < rings.length - 1; ringIndex++) {
+            for (let segment = 0; segment < segments; segment++) {
+              const nextSegment = (segment + 1) % segments;
+              const a = ringIndex * segments + segment;
+              const b = ringIndex * segments + nextSegment;
+              const c = (ringIndex + 1) * segments + segment;
+              const d = (ringIndex + 1) * segments + nextSegment;
+              indices.push(a, c, b, b, c, d);
+            }
+          }
+          const normals = [];
+          BABYLON.VertexData.ComputeNormals(positions, indices, normals);
+          const vertexData = new BABYLON.VertexData();
+          vertexData.positions = positions;
+          vertexData.indices = indices;
+          vertexData.normals = normals;
+          if (textured) vertexData.uvs = uvs;
+          const mesh = new BABYLON.Mesh(name, scene);
+          vertexData.applyToMesh(mesh);
+          mesh.material = mat;
+          return tagArtist(mesh);
+        };
+
         const pedestalBase = BABYLON.MeshBuilder.CreateCylinder("statue-pedestal-base", { diameter: 2.9, height: .3, tessellation: 64 }, scene);
         pedestalBase.position.set(0, .15, centerZ);
         pedestalBase.material = deepBronze;
+        tagArtist(pedestalBase, false);
         const pedestalRing = BABYLON.MeshBuilder.CreateCylinder("statue-pedestal-ring", { diameter: 2.45, height: .25, tessellation: 64 }, scene);
         pedestalRing.position.set(0, .42, centerZ);
         pedestalRing.material = gold;
+        tagArtist(pedestalRing, false);
         const pedestalTop = BABYLON.MeshBuilder.CreateCylinder("statue-pedestal-top", { diameter: 2.05, height: .2, tessellation: 64 }, scene);
         pedestalTop.position.set(0, .64, centerZ);
         pedestalTop.material = deepBronze;
-        islandObstacles.push({ x: 0, z: centerZ, halfX: 1.55, halfZ: 1.4 });
+        tagArtist(pedestalTop, false);
+        islandObstacles.push({ x: 0, z: centerZ, halfX: 1.68, halfZ: 1.55 });
 
-        const body = BABYLON.MeshBuilder.CreateSphere("artist-bust-body", { diameter: 1, segments: 24 }, scene);
-        body.scaling.set(1.04, 1.12, .62);
-        body.position.set(0, 1.4, centerZ);
-        body.material = bronze;
-        const shoulders = BABYLON.MeshBuilder.CreateSphere("artist-bust-shoulders", { diameter: 1, segments: 24 }, scene);
-        shoulders.scaling.set(1.36, .55, .66);
-        shoulders.position.set(0, 2.05, centerZ);
-        shoulders.material = bronze;
-        const neck = BABYLON.MeshBuilder.CreateCylinder("artist-bust-neck", { diameterTop: .48, diameterBottom: .62, height: .6, tessellation: 24 }, scene);
-        neck.position.set(0, 2.58, centerZ);
-        neck.material = bronze;
-        const head = BABYLON.MeshBuilder.CreateSphere("artist-bust-head", { diameter: 1, segments: 32 }, scene);
-        head.scaling.set(.72, .9, .64);
-        head.position.set(0, 3.35, centerZ);
-        head.material = bronze;
-        const hair = BABYLON.MeshBuilder.CreateSphere("artist-bust-hair", { diameter: 1, segments: 24 }, scene);
-        hair.scaling.set(.74, .44, .68);
-        hair.position.set(0, 3.86, centerZ + .04);
-        hair.material = dark;
+        loft("artist-jacket-sculpt", [
+          { y: .76, width: .56, depth: .31, z: centerZ },
+          { y: .96, width: .76, depth: .38, z: centerZ },
+          { y: 1.2, width: .91, depth: .45, z: centerZ },
+          { y: 1.57, width: 1.02, depth: .49, z: centerZ },
+          { y: 1.92, width: 1.06, depth: .48, z: centerZ },
+          { y: 2.18, width: .93, depth: .41, z: centerZ },
+          { y: 2.4, width: .6, depth: .3, z: centerZ },
+          { y: 2.48, width: .34, depth: .22, z: centerZ }
+        ], suit, 56);
+        loft("artist-neck-sculpt", [
+          { y: 2.46, width: .24, depth: .22, z: centerZ },
+          { y: 2.68, width: .25, depth: .23, z: centerZ },
+          { y: 2.91, width: .23, depth: .22, z: centerZ },
+          { y: 3.08, width: .2, depth: .19, z: centerZ }
+        ], skin, 40);
+        const face = loft("artist-face-sculpt", [
+          { y: 2.94, width: .1, depth: .15, z: centerZ },
+          { y: 3.01, width: .23, depth: .25, z: centerZ },
+          { y: 3.12, width: .36, depth: .34, z: centerZ },
+          { y: 3.3, width: .46, depth: .41, z: centerZ },
+          { y: 3.49, width: .5, depth: .43, z: centerZ },
+          { y: 3.69, width: .48, depth: .42, z: centerZ },
+          { y: 3.87, width: .42, depth: .38, z: centerZ },
+          { y: 4.03, width: .3, depth: .29, z: centerZ },
+          { y: 4.12, width: .14, depth: .15, z: centerZ },
+          { y: 4.14, width: .02, depth: .02, z: centerZ }
+        ], faceMaterial, 64, true);
+
+        const faceTexture = new BABYLON.DynamicTexture("artist-face-texture", { width: 512, height: 512 }, scene, true);
+        const faceContext = faceTexture.getContext();
+        faceContext.fillStyle = "#c99372";
+        faceContext.fillRect(0, 0, 512, 512);
+        faceMaterial.diffuseTexture = faceTexture;
+        const portraitSource = new Image();
+        portraitSource.onload = () => {
+          const sourceCanvas = document.createElement("canvas");
+          sourceCanvas.width = 240;
+          sourceCanvas.height = 290;
+          const sourceContext = sourceCanvas.getContext("2d", { willReadFrequently: true });
+          sourceContext.drawImage(portraitSource, 80, 0, 240, 290, 0, 0, 240, 290);
+          const pixels = sourceContext.getImageData(0, 0, 240, 290);
+          for (let index = 0; index < pixels.data.length; index += 4) {
+            const red = pixels.data[index];
+            const green = pixels.data[index + 1];
+            const blue = pixels.data[index + 2];
+            if (red > 220 && green > 195 && blue > 110 && red - blue > 40) {
+              pixels.data[index] = 201;
+              pixels.data[index + 1] = 147;
+              pixels.data[index + 2] = 114;
+            }
+          }
+          sourceContext.putImageData(pixels, 0, 0);
+          faceContext.drawImage(sourceCanvas, 0, 0, 240, 290, 128, 0, 256, 512);
+          faceTexture.update();
+        };
+        portraitSource.onerror = () => showToast("Ảnh tham chiếu không tải được; tượng 3D dự phòng vẫn hiển thị.");
+        portraitSource.src = artist.portraitUrl;
+
         [-1, 1].forEach(side => {
-          const ear = BABYLON.MeshBuilder.CreateSphere("artist-bust-ear-" + side, { diameter: .24, segments: 16 }, scene);
-          ear.scaling.z = .7;
-          ear.position.set(side * .68, 3.38, centerZ);
-          ear.material = bronze;
-          const eye = BABYLON.MeshBuilder.CreateSphere("artist-bust-eye-" + side, { diameter: .075, segments: 12 }, scene);
-          eye.position.set(side * .2, 3.47, centerZ - .59);
-          eye.material = dark;
+          ellipsoid("artist-ear-" + side, [.17, .24, .105], [side * .49, 3.46, centerZ - .005], skinLight, 24);
+          ellipsoid("artist-inner-ear-" + side, [.075, .13, .035], [side * .51, 3.46, centerZ - .082], skinShadow, 18);
         });
-        const nose = BABYLON.MeshBuilder.CreateSphere("artist-bust-nose", { diameter: .2, segments: 16 }, scene);
-        nose.scaling.set(.65, 1, .8);
-        nose.position.set(0, 3.34, centerZ - .66);
-        nose.material = bronze;
+        ellipsoid("artist-nose-bridge", [.08, .2, .07], [0, 3.43, centerZ - .435], skinLight, 28);
+        ellipsoid("artist-nose-tip", [.1, .07, .08], [0, 3.32, centerZ - .49], skinLight, 24);
 
-        const portraitRoot = new BABYLON.TransformNode("artist-portrait-root", scene);
-        portraitRoot.position.set(0, 1.8, centerZ - .69);
-        portraitRoot.rotation.y = Math.PI;
-        portraitRoot.scaling.x = -1;
-        const portraitFrame = box("artist-portrait-frame", { width: 1.72, height: 1.3, depth: .08 }, BABYLON.Vector3.Zero(), gold, portraitRoot);
-        portraitFrame.metadata = { artist: true };
-        const portraitMat = material("artist-portrait-mat", "#271f15", .52);
-        portraitMat.emissiveColor = new BABYLON.Color3(.3, .28, .23);
-        portraitMat.backFaceCulling = false;
-        const portrait = BABYLON.MeshBuilder.CreatePlane("artist-portrait", { width: 1.58, height: 1.16 }, scene);
-        portrait.parent = portraitRoot;
-        portrait.position.z = .055;
-        portrait.material = portraitMat;
-        portrait.metadata = { artist: true };
-        const portraitFallback = new BABYLON.DynamicTexture("artist-portrait-fallback", { width: 512, height: 512 }, scene, true);
-        const portraitContext = portraitFallback.getContext();
-        const portraitGradient = portraitContext.createLinearGradient(0, 0, 512, 512);
-        portraitGradient.addColorStop(0, "#82704b");
-        portraitGradient.addColorStop(1, "#1a1b18");
-        portraitContext.fillStyle = portraitGradient;
-        portraitContext.fillRect(0, 0, 512, 512);
-        portraitContext.fillStyle = "#eee1c5";
-        portraitContext.textAlign = "center";
-        portraitContext.font = "30px Georgia";
-        portraitContext.fillText("ĐOÀN VIỆT TIẾN", 256, 265);
-        portraitFallback.update();
-        portraitMat.diffuseTexture = portraitFallback;
-        const portraitPhoto = new BABYLON.Texture(
-          "https://imagevietnam.vnanet.vn//MediaUpload/Org/2026/02/06/doanviettien196-9-25-3.jpg",
-          scene,
-          false,
-          true,
-          BABYLON.Texture.TRILINEAR_SAMPLINGMODE,
-          () => { portraitMat.diffuseTexture = portraitPhoto; },
-          () => showToast("Ảnh chân dung chưa tải được; tượng vẫn hiển thị trong phòng tranh.")
-        );
+        ellipsoid("artist-swept-hair-cap", [.51, .38, .49], [0, 4.03, centerZ + .035], hair, 32);
+        [-1, 1].forEach(side => {
+          ellipsoid("artist-sideburn-" + side, [.12, .29, .17], [side * .43, 3.75, centerZ + .005], hair, 20);
+        });
+        ellipsoid("artist-hair-swept-lock", [.34, .095, .25], [-.13, 4.19, centerZ - .12], hairGlint, 24);
+
+        panel("artist-shirt-front", [
+          [-.31, 2.48, centerZ - .405],
+          [.31, 2.48, centerZ - .405],
+          [.24, .94, centerZ - .395],
+          [-.24, .94, centerZ - .395]
+        ], shirt);
+        panel("artist-left-collar", [
+          [-.3, 2.48, centerZ - .43],
+          [-.04, 2.5, centerZ - .45],
+          [-.02, 2.18, centerZ - .46],
+          [-.18, 2.33, centerZ - .45]
+        ], shirt);
+        panel("artist-right-collar", [
+          [.3, 2.48, centerZ - .43],
+          [.04, 2.5, centerZ - .45],
+          [.02, 2.18, centerZ - .46],
+          [.18, 2.33, centerZ - .45]
+        ], shirt);
+        panel("artist-left-lapel", [
+          [-.34, 2.49, centerZ - .445],
+          [-.65, 2.28, centerZ - .475],
+          [-.26, 1.18, centerZ - .505],
+          [.02, 1.92, centerZ - .51],
+          [-.06, 2.35, centerZ - .48]
+        ], lapel);
+        panel("artist-right-lapel", [
+          [.34, 2.49, centerZ - .445],
+          [.65, 2.28, centerZ - .475],
+          [.26, 1.18, centerZ - .505],
+          [-.02, 1.92, centerZ - .51],
+          [.06, 2.35, centerZ - .48]
+        ], lapel);
+        panel("artist-tie-knot", [
+          [-.12, 2.38, centerZ - .49],
+          [0, 2.45, centerZ - .49],
+          [.12, 2.38, centerZ - .49],
+          [0, 2.21, centerZ - .5]
+        ], tie);
+        panel("artist-tie-body", [
+          [-.1, 2.22, centerZ - .495],
+          [.1, 2.22, centerZ - .495],
+          [.2, 1.06, centerZ - .48],
+          [0, .93, centerZ - .49],
+          [-.2, 1.06, centerZ - .48]
+        ], tie);
+        for (let dotRow = 0; dotRow < 5; dotRow++) {
+          const y = 2.03 - dotRow * .2;
+          const halfWidth = .09 + dotRow * .018;
+          [-1, 1].forEach(side => {
+            ellipsoid("artist-tie-dot-" + dotRow + "-" + side, [.018, .018, .009], [side * halfWidth, y, centerZ - .502], shirt, 10);
+          });
+        }
+        [-1, 1].forEach(side => {
+          tube("artist-jacket-seam-" + side, [
+            new BABYLON.Vector3(side * .83, 2.12, centerZ - .34),
+            new BABYLON.Vector3(side * .96, 1.76, centerZ - .39),
+            new BABYLON.Vector3(side * .88, 1.34, centerZ - .39)
+          ], .012, lapel);
+        });
 
         const nameTexture = new BABYLON.DynamicTexture("artist-statue-name", { width: 768, height: 120 }, scene, true);
         const nameContext = nameTexture.getContext();
         nameContext.fillStyle = "#211b11";
         nameContext.fillRect(0, 0, 768, 120);
         nameContext.fillStyle = "#e3c88e";
-        nameContext.font = "600 34px Georgia";
+        nameContext.font = "700 34px Arial, 'Segoe UI', sans-serif";
         nameContext.textAlign = "center";
-        nameContext.fillText("ĐOÀN VIỆT TIẾN", 384, 52);
+        nameContext.fillText(artist.name.toLocaleUpperCase("vi"), 384, 52, 700);
         nameContext.fillStyle = "#c0ad85";
-        nameContext.font = "17px sans-serif";
-        nameContext.fillText("HỌA SĨ · KỶ LỤC GIA THẾ GIỚI", 384, 88);
+        nameContext.font = "600 17px Arial, 'Segoe UI', sans-serif";
+        nameContext.fillText(artist.role, 384, 88, 700);
         nameTexture.update();
         const namePlate = BABYLON.MeshBuilder.CreatePlane("artist-statue-nameplate", { width: 2.15, height: .38 }, scene);
         namePlate.position.set(0, .84, centerZ - 1.48);
@@ -653,30 +879,71 @@
         nameMaterial.emissiveColor = new BABYLON.Color3(.3, .25, .16);
         nameMaterial.backFaceCulling = false;
         namePlate.material = nameMaterial;
-        namePlate.metadata = { artist: true };
+        tagArtist(namePlate, false);
 
         const statueSpot = new BABYLON.SpotLight("artist-statue-spot", new BABYLON.Vector3(0, 7.5, 2.4), new BABYLON.Vector3(0, -1, .2), .9, 2, scene);
         statueSpot.diffuse = new BABYLON.Color3(1, .79, .52);
-        statueSpot.intensity = 1.15;
+        statueSpot.intensity = 1.7;
         lights.push(statueSpot);
-        [pedestalBase, pedestalRing, pedestalTop, body, shoulders, neck, head, hair, nose].forEach(mesh => { mesh.metadata = { artist: true }; });
+        const faceFill = new BABYLON.PointLight("artist-face-fill", new BABYLON.Vector3(0, 4.5, .15), scene);
+        faceFill.diffuse = new BABYLON.Color3(1, .82, .68);
+        faceFill.intensity = 1.25;
+        faceFill.range = 10;
+        lights.push(faceFill);
+        return statueRoot;
+      }
+
+      async function loadArtistModel(artist, fallbackRoot) {
+        if (!artist.modelUrl) return;
+        try {
+          if (!BABYLON.SceneLoader || !BABYLON.SceneLoader.ImportMeshAsync) {
+            throw new Error("Babylon glTF loader is unavailable.");
+          }
+          const imported = await BABYLON.SceneLoader.ImportMeshAsync("", "", artist.modelUrl, scene);
+          const modelRoot = new BABYLON.TransformNode("artist-model-" + artist.id, scene);
+          imported.meshes.filter(mesh => !mesh.parent).forEach(mesh => { mesh.parent = modelRoot; });
+          imported.meshes.forEach(mesh => {
+            mesh.metadata = { artist: true, artistId: artist.id };
+            mesh.checkCollisions = false;
+          });
+          modelRoot.position.set(artist.modelPosition[0], artist.modelPosition[1], artist.modelPosition[2]);
+          modelRoot.scaling.setAll(artist.modelScale);
+          fallbackRoot.setEnabled(false);
+        } catch (error) {
+          console.error("Could not load artist model:", error);
+          showToast("Không tải được model " + artist.name + "; đang dùng mẫu 3D dự phòng.");
+        }
       }
 
       function showArtwork(index) {
         const art = artworkData[index];
+        const artist = artistProfiles.find(profile => profile.id === art.artistId) || activeArtist;
         document.getElementById("focusCategory").textContent = art.category;
         document.getElementById("focusTitle").textContent = art.title;
         document.getElementById("focusDescription").textContent = art.description;
-        document.getElementById("focusMeta").textContent = art.medium + " · Đoàn Việt Tiến";
+        document.getElementById("focusMeta").textContent = art.medium + " · " + artist.name;
         document.getElementById("focusCard").classList.add("open");
       }
 
       function showArtist() {
         document.getElementById("focusCategory").textContent = "Tác phẩm điêu khắc trung tâm";
-        document.getElementById("focusTitle").textContent = "Đoàn Việt Tiến";
-        document.getElementById("focusDescription").textContent = "Tượng bán thân nghệ sĩ được đặt giữa phòng triển lãm, với ảnh chân dung và bảng tên trong không gian GAB Art Space.";
-        document.getElementById("focusMeta").textContent = "Họa sĩ · Kỷ lục gia Thế giới";
+        document.getElementById("focusTitle").textContent = activeArtist.name;
+        document.getElementById("focusDescription").textContent = "Tượng bán thân 3D theo hồ sơ nghệ sĩ, đặt trên bệ trung tâm GAB Art Space.";
+        document.getElementById("focusMeta").textContent = activeArtist.role;
         document.getElementById("focusCard").classList.add("open");
+      }
+
+      async function leaveMuseum() {
+        if (xrExperience && xrExperience.baseExperience.state === BABYLON.WebXRState.IN_XR) {
+          try {
+            await xrExperience.baseExperience.exitXRAsync();
+          } catch (error) {
+            console.error("Could not exit the VR session:", error);
+            showToast("Không thoát được phiên VR; hãy nhấn nút thoát trên kính rồi thử lại.");
+            return;
+          }
+        }
+        window.location.href = "index.html";
       }
 
       function drawMap() {
@@ -759,9 +1026,16 @@
         });
         canvas.addEventListener("pointerup", event => {
           if (pointerStart && !pointerStart.moved && scene) {
-            const pick = scene.pick(event.clientX, event.clientY, mesh => Boolean(mesh.metadata && (Number.isInteger(mesh.metadata.artworkIndex) || mesh.metadata.artist)));
+            const pick = scene.pick(event.clientX, event.clientY, mesh => Boolean(mesh.metadata && (
+              Number.isInteger(mesh.metadata.artworkIndex) || mesh.metadata.artist || mesh.metadata.exitPortal || mesh.metadata.entryPortal
+            )));
             if (pick && pick.hit) {
-              if (pick.pickedMesh.metadata.artist) showArtist();
+              if (pick.pickedMesh.metadata.exitPortal) leaveMuseum();
+              else if (pick.pickedMesh.metadata.entryPortal) {
+                camera.position.set(0, 1.7, -8);
+                camera.setTarget(new BABYLON.Vector3(0, 2.45, 4));
+                showToast("Đã trở về lối vào bảo tàng.");
+              } else if (pick.pickedMesh.metadata.artist) showArtist();
               else showArtwork(pick.pickedMesh.metadata.artworkIndex);
             }
           }
@@ -809,8 +1083,8 @@
           canvas.focus();
         });
         document.getElementById("homeButton").addEventListener("click", () => {
-          camera.position.set(0, 1.7, -13.6);
-          camera.rotation.set(0, 0, 0);
+          camera.position.set(0, 1.7, -8);
+          camera.setTarget(new BABYLON.Vector3(0, 2.45, 4));
           document.getElementById("focusCard").classList.remove("open");
           showToast("Đã trở về lối vào phòng tranh.");
         });
@@ -830,10 +1104,14 @@
             return;
           }
           try {
-            await xrExperience.baseExperience.enterXRAsync("immersive-vr", "local-floor");
+            if (xrExperience.baseExperience.state === BABYLON.WebXRState.IN_XR) {
+              await xrExperience.baseExperience.exitXRAsync();
+            } else {
+              await xrExperience.baseExperience.enterXRAsync("immersive-vr", "local-floor");
+            }
           } catch (error) {
-            console.error("Could not start immersive VR session:", error);
-            showToast("Không vào được VR. Hãy kiểm tra kính và quyền truy cập WebXR.");
+            console.error("Could not change the VR session state:", error);
+            showToast("Không đổi được trạng thái VR. Hãy kiểm tra kính và quyền truy cập WebXR.");
           }
         });
       }
@@ -850,8 +1128,18 @@
           xrExperience.baseExperience.onStateChangedObservable.add(state => {
             const buttonText = document.querySelector("#vrButton span");
             buttonText.textContent = state === BABYLON.WebXRState.IN_XR ? "THOÁT VR" : "VÀO VR";
+            document.getElementById("vrButton").setAttribute("aria-label", state === BABYLON.WebXRState.IN_XR ? "Thoát chế độ VR" : "Vào chế độ VR");
             statusText.textContent = state === BABYLON.WebXRState.IN_XR ? "ĐANG Ở TRONG KHÔNG GIAN VR" : "ĐANG Ở TRONG PHÒNG TRANH";
           });
+          const pointerSelection = xrExperience.pointerSelection;
+          if (pointerSelection && pointerSelection.onPointerDownObservable) {
+            pointerSelection.onPointerDownObservable.add(pointerEvent => {
+              const pick = pointerEvent.pickInfo;
+              if (pick && pick.hit && pick.pickedMesh && pick.pickedMesh.metadata && pick.pickedMesh.metadata.exitPortal) {
+                leaveMuseum();
+              }
+            });
+          }
         } catch (error) {
           console.error("WebXR setup failed:", error);
           showToast("Không khởi tạo được VR trên thiết bị này; vẫn có thể tham quan bằng chuột hoặc bàn phím.");
@@ -876,10 +1164,10 @@
           scene.ambientColor = new BABYLON.Color3(.42, .38, .3);
           scene.collisionsEnabled = true;
           scene.skipPointerMovePicking = true;
-          camera = new BABYLON.UniversalCamera("visitor-camera", new BABYLON.Vector3(0, 1.7, -13.4), scene);
+          camera = new BABYLON.UniversalCamera("visitor-camera", new BABYLON.Vector3(0, 1.7, -8), scene);
           camera.minZ = .08;
           camera.fov = .96;
-          camera.rotation.set(0, 0, 0);
+          camera.setTarget(new BABYLON.Vector3(0, 2.45, 4));
           camera.checkCollisions = true;
           camera.applyGravity = false;
           camera.speed = .12;
@@ -887,10 +1175,11 @@
           scene.activeCamera = camera;
 
           createRoom();
-          createArtistStatue();
+          const fallbackStatue = createArtistStatue(activeArtist);
+          await loadArtistModel(activeArtist, fallbackStatue);
           installControls();
           drawMap();
-          statusText.textContent = "PHÒNG TRANH 3D · 15 TÁC PHẨM + TƯỢNG TRUNG TÂM";
+          statusText.textContent = "PHÒNG TRANH 3D · " + artworkData.length + " TÁC PHẨM · " + artistProfiles.length + " NGHỆ SĨ";
           await enableVR();
 
           scene.onBeforeRenderObservable.add(() => {

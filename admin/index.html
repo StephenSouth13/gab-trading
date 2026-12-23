@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090f1b" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>GAB Content Studio — CMS UI Preview</title>
+  <link rel="icon" type="image/png" href="../logo/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090f1b;
+      --sidebar: #0c1422;
+      --panel: #111b2c;
+      --panel-soft: #152137;
+      --line: rgba(179,198,226,.12);
+      --text: #edf2fa;
+      --muted: #91a0b7;
+      --blue: #79b4ff;
+      --gold: #d7bc83;
+      --green: #73d5ad;
+      --red: #f08e91;
+      --body: "DM Sans", sans-serif;
+      --display: "Playfair Display", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body { color: var(--text); background: var(--bg); font-family: var(--body); font-size: 13px; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0,1fr); }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+      padding: 21px 14px 16px; border-right: 1px solid var(--line); background: var(--sidebar);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px 22px; border-bottom: 1px solid var(--line); }
+    .brand img { width: 38px; height: 38px; object-fit: contain; border-radius: 9px; }
+    .brand-title { font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+    .brand-sub { margin-top: 4px; color: var(--muted); font-size: 8px; letter-spacing: .09em; }
+    .workspace-label { margin: 20px 10px 9px; color: #64748b; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 4px; }
+    .nav-item {
+      min-height: 40px; width: 100%; display: flex; align-items: center; gap: 11px; padding: 0 11px;
+      color: #a7b3c5; border: 1px solid transparent; border-radius: 10px; background: transparent;
+      text-align: left; font-size: 10px; transition: .18s;
+    }
+    .nav-item:hover { color: var(--text); background: rgba(255,255,255,.035); }
+    .nav-item.active { color: #e7f1ff; border-color: rgba(121,180,255,.19); background: linear-gradient(90deg,rgba(49,94,152,.27),rgba(36,64,101,.12)); }
+    .nav-icon { width: 17px; color: var(--blue); text-align: center; font-size: 14px; }
+    .nav-count { margin-left: auto; padding: 3px 6px; border-radius: 99px; color: #d8c28e; background: rgba(215,188,131,.1); font-size: 8px; }
+    .side-bottom { margin-top: auto; }
+    .storage-mini { margin: 12px 3px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .storage-mini-head { display: flex; justify-content: space-between; gap: 8px; color: #c3ccda; font-size: 9px; }
+    .storage-mini-head span:last-child { color: var(--muted); }
+    .storage-track { height: 4px; margin: 10px 0 6px; overflow: hidden; border-radius: 5px; background: #202c3e; }
+    .storage-track i { display: block; width: 0; height: 100%; background: var(--blue); }
+    .storage-caption { color: #728198; font-size: 8px; }
+    .preview-flag {
+      margin: 0 3px 11px; padding: 10px; border: 1px solid rgba(215,188,131,.2);
+      border-radius: 10px; color: #cfbd92; background: rgba(215,188,131,.055);
+      font-size: 8px; line-height: 1.55;
+    }
+    .user-chip { display: flex; align-items: center; gap: 9px; padding: 12px 7px 0; border-top: 1px solid var(--line); }
+    .user-avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: #17140e; background: var(--gold); font-size: 10px; font-weight: 800; }
+    .user-name { font-size: 9px; font-weight: 700; }
+    .user-role { margin-top: 3px; color: var(--muted); font-size: 8px; }
+    .main { min-width: 0; }
+    .topbar {
+      position: sticky; z-index: 15; top: 0; min-height: 66px; padding: 0 30px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      border-bottom: 1px solid var(--line); background: rgba(9,15,27,.87); backdrop-filter: blur(18px);
+    }
+    .crumb { color: var(--muted); font-size: 9px; }
+    .crumb strong { color: var(--text); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .top-search { position: relative; width: min(250px,28vw); }
+    .top-search span { position: absolute; top: 50%; left: 11px; transform: translateY(-50%); color: #718198; }
+    .input {
+      width: 100%; min-height: 37px; padding: 0 11px; color: var(--text);
+      border: 1px solid var(--line); border-radius: 9px; outline: none; background: rgba(18,28,44,.86);
+      font-size: 9px;
+    }
+    .top-search .input { padding-left: 31px; }
+    .input:focus, .select:focus, .textarea:focus { border-color: rgba(121,180,255,.65); }
+    .icon-button { position: relative; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); font-size: 14px; }
+    .icon-button .dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .home-link { color: var(--muted); font-size: 9px; }
+    .home-link:hover { color: var(--gold); }
+    .content { width: min(1480px,100%); margin: 0 auto; padding: 26px 30px 60px; }
+    .preview-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 13px;
+      border: 1px solid rgba(215,188,131,.18); border-radius: 10px; color: #c9bb99;
+      background: rgba(215,188,131,.045); font-size: 8px; line-height: 1.5;
+    }
+    .preview-banner strong { color: var(--gold); letter-spacing: .11em; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: 26px 0 21px; }
+    .page-heading h1 { margin: 6px 0 5px; font: 500 clamp(26px,3vw,37px)/1.12 var(--display); letter-spacing: -.025em; }
+    .page-heading p { max-width: 600px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .eyebrow { color: var(--blue); font-size: 8px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .button {
+      min-height: 37px; padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 9px; color: #dce5f2; background: #17243a;
+      font-size: 9px; font-weight: 700; transition: .18s;
+    }
+    .button:hover { border-color: rgba(121,180,255,.55); transform: translateY(-1px); }
+    .button.primary { color: #14140f; border-color: transparent; background: linear-gradient(120deg,#f0d99f,#cda85e); }
+    .button.danger { color: #f0a3a4; }
+    .button.small { min-height: 28px; padding: 0 9px; font-size: 8px; }
+    .button:disabled { opacity: .46; cursor: not-allowed; transform: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .kpi {
+      position: relative; overflow: hidden; min-height: 115px; padding: 16px;
+      border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg,#131e30,#101827);
+    }
+    .kpi::after { content: ""; position: absolute; right: -25px; bottom: -44px; width: 105px; height: 105px; border: 1px solid rgba(121,180,255,.1); border-radius: 50%; box-shadow: 0 0 0 13px rgba(121,180,255,.018); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 9px; }
+    .kpi-icon { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(121,180,255,.17); border-radius: 8px; color: var(--blue); background: rgba(121,180,255,.07); }
+    .kpi-value { margin-top: 12px; color: var(--text); font: 600 27px var(--display); }
+    .kpi-note { margin-top: 4px; color: #76859b; font-size: 8px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr); gap: 13px; margin-top: 14px; }
+    .panel { border: 1px solid var(--line); border-radius: 14px; background: rgba(17,27,44,.82); }
+    .panel-head { min-height: 53px; padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font-size: 10px; font-weight: 700; }
+    .panel-head span { color: var(--muted); font-size: 8px; }
+    .chart-box { height: 230px; padding: 10px 12px 13px; }
+    #growthChart { display: block; width: 100%; height: 100%; }
+    .chart-note { padding: 0 15px 13px; color: #7d8ba0; font-size: 8px; }
+    .notification-list { padding: 3px 14px 7px; }
+    .notification-item { display: grid; grid-template-columns: 8px 1fr auto; gap: 9px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .notification-item:last-child { border-bottom: 0; }
+    .notification-bullet { width: 7px; height: 7px; margin-top: 4px; border-radius: 50%; background: var(--blue); }
+    .notification-item strong { display: block; font-size: 9px; }
+    .notification-item p { margin: 4px 0 0; color: var(--muted); font-size: 8px; line-height: 1.55; }
+    .notification-item time { color: #748198; font-size: 7px; white-space: nowrap; }
+    .empty-note { padding: 25px 12px; color: var(--muted); text-align: center; font-size: 9px; line-height: 1.7; }
+    .calendar-panel { margin-top: 14px; }
+    .calendar { padding: 15px; }
+    .calendar-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .calendar-toolbar strong { font: 500 18px var(--display); }
+    .calendar-actions { display: flex; gap: 5px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; }
+    .calendar-day-label { padding: 5px 0; color: #728198; text-align: center; font-size: 8px; }
+    .calendar-day {
+      position: relative; min-height: 54px; padding: 7px; border: 1px solid rgba(255,255,255,.045); border-radius: 8px;
+      color: #b6c1d1; background: rgba(6,11,19,.25); text-align: left; font-size: 8px;
+    }
+    .calendar-day:hover { border-color: rgba(121,180,255,.4); }
+    .calendar-day.today { border-color: rgba(215,188,131,.58); color: var(--gold); }
+    .calendar-day.muted { opacity: .32; }
+    .event-dot { width: 5px; height: 5px; margin-top: 7px; border-radius: 50%; background: var(--blue); }
+    .calendar-event-mini { max-width: 100%; margin-top: 5px; overflow: hidden; color: var(--blue); font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+    .table-panel { overflow: hidden; }
+    .table-toolbar { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+    .table-search { width: min(260px,100%); }
+    .select { min-height: 36px; padding: 0 10px; color: var(--text); border: 1px solid var(--line); border-radius: 9px; background: #111b2b; outline: none; font-size: 9px; }
+    .toolbar-spacer { flex: 1; }
+    .table-meta { padding: 9px 13px; color: #7e8ba0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 8px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { padding: 11px 13px; color: #78889e; background: rgba(5,9,16,.22); font-size: 8px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    td { padding: 11px 13px; border-top: 1px solid rgba(255,255,255,.055); color: #d2dbe8; font-size: 9px; }
+    .person-cell { display: flex; align-items: center; gap: 9px; }
+    .mini-avatar { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--blue); background: rgba(121,180,255,.1); font-size: 9px; font-weight: 700; }
+    .person-cell strong { display: block; font-size: 9px; }
+    .person-cell small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; }
+    .status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid rgba(255,255,255,.08); border-radius: 99px; color: #b8c5d6; background: rgba(255,255,255,.03); font-size: 8px; }
+    .status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #8290a4; }
+    .status.published::before,.status.approved::before { background: var(--green); }
+    .status.pending::before,.status.review::before { background: var(--gold); }
+    .status.suspended::before,.status.archived::before { background: var(--red); }
+    .row-actions { display: flex; gap: 5px; }
+    .empty-table { padding: 50px 18px; color: var(--muted); text-align: center; white-space: normal; }
+    .empty-table .empty-symbol { width: 40px; height: 40px; display: grid; place-items: center; margin: 0 auto 10px; border: 1px solid var(--line); border-radius: 12px; color: var(--blue); font-size: 19px; }
+    .empty-table strong { display: block; margin-bottom: 6px; color: #dce5f2; font-size: 11px; }
+    .empty-table span { display: block; max-width: 440px; margin: 0 auto; font-size: 9px; line-height: 1.7; }
+    .pagination { min-height: 48px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 8px; }
+    .pagination-controls { display: flex; align-items: center; gap: 7px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 15px; }
+    .summary-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .summary-card strong { display: block; font-size: 10px; }
+    .summary-card p { margin: 7px 0 0; color: var(--muted); font-size: 8px; line-height: 1.65; }
+    .usage-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(270px,.8fr); gap: 14px; }
+    .usage-value { padding: 19px; }
+    .usage-value strong { display: block; margin: 8px 0; font: 500 32px var(--display); }
+    .usage-value p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .usage-bars { display: grid; gap: 15px; padding: 17px; }
+    .usage-bar-label { display: flex; justify-content: space-between; margin-bottom: 6px; color: #b7c1d0; font-size: 8px; }
+    .usage-bar { height: 6px; overflow: hidden; border-radius: 99px; background: #202b3d; }
+    .usage-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg,#4a8ee0,#9ecbff); }
+    .roles-table td:first-child { color: var(--gold); font-weight: 700; }
+    .page-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .page-card { padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .page-card .page-symbol { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 13px; border-radius: 10px; color: var(--blue); background: rgba(121,180,255,.08); }
+    .page-card h3 { margin: 0; font-size: 10px; }
+    .page-card p { min-height: 30px; margin: 6px 0 12px; color: var(--muted); font-size: 8px; line-height: 1.6; }
+    .modal-backdrop { position: fixed; z-index: 40; inset: 0; display: none; place-items: center; padding: 18px; background: rgba(3,6,11,.75); backdrop-filter: blur(8px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(590px,100%); max-height: min(88vh,850px); overflow: auto; border: 1px solid rgba(121,180,255,.22); border-radius: 16px; background: #101a2a; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+    .modal-head { position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); background: #101a2a; }
+    .modal-head h2 { margin: 0; font: 500 20px var(--display); }
+    .modal-close { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+    .modal-body { padding: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+    .form-field { display: grid; gap: 6px; }
+    .form-field.full { grid-column: 1/-1; }
+    .form-field label { color: #aab8ca; font-size: 8px; font-weight: 600; }
+    .textarea { width: 100%; min-height: 84px; resize: vertical; padding: 10px; color: var(--text); border: 1px solid var(--line); border-radius: 9px; outline: none; background: #0c1422; font-size: 9px; }
+    .upload-box { padding: 14px; border: 1px dashed rgba(121,180,255,.3); border-radius: 10px; background: rgba(121,180,255,.035); }
+    .upload-box input { width: 100%; color: var(--muted); font-size: 8px; }
+    .upload-box small { display: block; margin-top: 7px; color: #78879b; font-size: 8px; line-height: 1.6; }
+    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .modal-foot small { color: #8190a4; font-size: 8px; }
+    .modal-foot-actions { display: flex; gap: 7px; }
+    .toast { position: fixed; z-index: 60; right: 22px; bottom: 20px; max-width: min(380px,calc(100vw - 30px)); padding: 12px 15px; border: 1px solid rgba(121,180,255,.25); border-radius: 11px; color: var(--text); background: #18243a; font-size: 9px; line-height: 1.5; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-top { display: none; }
+    @media (max-width: 1060px) {
+      .app { grid-template-columns: 218px minmax(0,1fr); }
+      .sidebar { padding-inline: 10px; }
+      .topbar { padding-inline: 20px; }
+      .content { padding-inline: 20px; }
+      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .notification-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 17px; }
+      .page-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 740px) {
+      .app { display: block; }
+      .sidebar {
+        position: fixed; z-index: 24; top: 0; bottom: 0; left: 0; width: 275px; height: 100dvh;
+        transform: translateX(-102%); transition: transform .22s ease; box-shadow: 18px 0 50px rgba(0,0,0,.32);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-top { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+      .topbar { min-height: 58px; padding: 0 13px; }
+      .topbar-left { display: flex; align-items: center; }
+      .top-search { display: none; }
+      .home-link { display: none; }
+      .content { padding: 16px 13px 38px; }
+      .preview-banner { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .page-heading { align-items: flex-start; flex-direction: column; gap: 13px; margin: 20px 0 15px; }
+      .page-heading .button { width: 100%; }
+      .kpi-grid { gap: 8px; }
+      .kpi { min-height: 103px; padding: 12px; }
+      .kpi-value { font-size: 23px; }
+      .notification-list { display: block; }
+      .calendar { padding: 10px; }
+      .calendar-day { min-height: 43px; padding: 5px; }
+      .table-toolbar .table-search { width: 100%; }
+      .table-toolbar .toolbar-spacer { display: none; }
+      .usage-layout,.summary-grid,.page-cards { grid-template-columns: 1fr; }
+      .table-meta { line-height: 1.6; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <img src="../logo/logo.png" alt="" />
+        <span><span class="brand-title">GAB · CONTENT STUDIO</span><span class="brand-sub">RECORD SOCIETY CMS</span></span>
+      </a>
+      <div class="workspace-label">Không gian quản trị</div>
+      <nav class="side-nav" aria-label="Điều hướng CMS">
+        <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span>Tổng quan</button>
+        <button class="nav-item" type="button" data-view="schedule"><span class="nav-icon">▦</span>Lịch trình</button>
+        <div class="workspace-label">Quản lý nội dung</div>
+        <button class="nav-item" type="button" data-view="records"><span class="nav-icon">✦</span>Hồ sơ kỷ lục gia</button>
+        <button class="nav-item" type="button" data-view="approvals"><span class="nav-icon">◷</span>Yêu cầu duyệt <span class="nav-count" id="approvalCount">0</span></button>
+        <button class="nav-item" type="button" data-view="accounts"><span class="nav-icon">♙</span>Tài khoản & phân quyền</button>
+        <button class="nav-item" type="button" data-view="products"><span class="nav-icon">◇</span>Sản phẩm</button>
+        <button class="nav-item" type="button" data-view="categories"><span class="nav-icon">▤</span>Danh mục</button>
+        <div class="workspace-label">Vận hành website</div>
+        <button class="nav-item" type="button" data-view="media"><span class="nav-icon">▧</span>Kho nội dung & dung lượng</button>
+        <button class="nav-item" type="button" data-view="website"><span class="nav-icon">◫</span>Quản trị website</button>
+        <button class="nav-item" type="button" data-view="roles"><span class="nav-icon">⚿</span>Vai trò & quyền hạn</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="storage-mini">
+          <div class="storage-mini-head"><span>Dung lượng tạm</span><span id="sideStorage">0 MB</span></div>
+          <div class="storage-track"><i id="sideStorageBar"></i></div>
+          <div class="storage-caption">Chỉ tính file chọn trong phiên UI này</div>
+        </div>
+        <div class="preview-flag">UI PREVIEW · Chưa có đăng nhập, API hay lưu trữ thật. Dữ liệu nhập ở đây chỉ tồn tại đến khi tải lại trang.</div>
+        <div class="user-chip"><div class="user-avatar">GA</div><div><div class="user-name">GAB Administrator</div><div class="user-role">Vai trò giao diện · Super Admin</div></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-top" id="mobileMenu" type="button" aria-label="Mở menu quản trị">☰</button>
+          <div class="crumb">GAB Record Society &nbsp; / &nbsp; <strong id="crumbLabel">Tổng quan</strong></div>
+        </div>
+        <div class="top-actions">
+          <label class="top-search"><span>⌕</span><input class="input" type="search" placeholder="Tìm trong CMS..." aria-label="Tìm trong CMS" /></label>
+          <button class="icon-button" id="topNotifications" type="button" aria-label="Thông báo"><span class="dot"></span>♧</button>
+          <a class="home-link" href="../index.html">Xem website ↗</a>
+        </div>
+      </header>
+      <div class="content">
+        <div class="preview-banner"><span><strong>GIAO DIỆN TÍCH HỢP · BẢN PREVIEW</strong> &nbsp; Các thao tác chỉ chạy trong bộ nhớ phiên hiện tại, chưa ghi dữ liệu hoặc tải file lên server.</span><span id="todayLabel"></span></div>
+
+        <section class="page active" id="view-dashboard" data-label="Tổng quan">
+          <div class="page-heading"><div><div class="eyebrow">Record Society · Control room</div><h1>Tổng quan vận hành</h1><p>Bức tranh hoạt động chung của danh bạ kỷ lục gia, nội dung, sản phẩm và lịch trình.</p></div><button class="button primary" type="button" data-open="schedule">＋ Tạo lịch trình</button></div>
+          <div class="kpi-grid">
+            <article class="kpi"><div class="kpi-top"><span>Hồ sơ công khai</span><span class="kpi-icon">✦</span></div><div class="kpi-value" id="kpiRecords">0</div><div class="kpi-note">Hồ sơ trong phiên UI · mục tiêu 4.000+</div></article>
+            <article class="kpi"><div class="kpi-top"><span>Chờ phê duyệt</span><span class="kpi-icon">◷</span></div><div class="kpi-value" id="kpiPending">0</div><div class="kpi-note">Yêu cầu chỉnh sửa & nội dung mới</div></article>
+            <article class="kpi"><div class="kpi-top"><span>Tài khoản</span><span class="kpi-icon">♙</span></div><div class="kpi-value" id="kpiAccounts">0</div><div class="kpi-note">Chủ hồ sơ · nhân sự · đối tác</div></article>
+            <article class="kpi"><div class="kpi-top"><span>Sản phẩm</span><span class="kpi-icon">◇</span></div><div class="kpi-value" id="kpiProducts">0</div><div class="kpi-note">Bản xem trước chưa đồng bộ server</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-head"><h2>Tăng trưởng hồ sơ & hoạt động</h2><span>MINH HỌA GIAO DIỆN</span></div>
+              <div class="chart-box"><canvas id="growthChart" aria-label="Biểu đồ minh họa hoạt động CMS"></canvas></div>
+              <div class="chart-note">Biểu đồ trang trí cho bản preview — không biểu thị số liệu thực tế.</div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Thông báo mới nhất</h2><span id="notificationCount">0 sự kiện</span></div>
+              <div class="notification-list" id="notificationList"><div class="empty-note">Chưa có hoạt động nào trong phiên UI.<br />Khi kết nối hệ thống, yêu cầu mới và thay đổi sẽ hiển thị tại đây.</div></div>
+            </section>
+          </div>
+          <section class="panel calendar-panel">
+            <div class="panel-head"><h2>Lịch trình & sự kiện</h2><button class="button small" type="button" data-open="schedule">＋ Thêm sự kiện</button></div>
+            <div class="calendar">
+              <div class="calendar-toolbar"><strong id="calendarMonth"></strong><div class="calendar-actions"><button class="button small" id="prevMonth" type="button" aria-label="Tháng trước">←</button><button class="button small" id="nextMonth" type="button" aria-label="Tháng sau">→</button></div></div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="view-schedule" data-label="Lịch trình">
+          <div class="page-heading"><div><div class="eyebrow">Calendar & events</div><h1>Lịch trình</h1><p>Lên lịch lễ vinh danh, sự kiện, hạn duyệt, chiến dịch truyền thông và lịch công bố hồ sơ.</p></div><button class="button primary" type="button" data-open="schedule">＋ Tạo lịch mới</button></div>
+          <section class="panel calendar-panel">
+            <div class="panel-head"><h2>Lịch tháng</h2><span id="eventSummary">Chưa có lịch trong phiên UI</span></div>
+            <div class="calendar"><div class="calendar-toolbar"><strong id="calendarMonthFull"></strong><div class="calendar-actions"><button class="button small" id="prevMonthFull" type="button" aria-label="Tháng trước">←</button><button class="button small" id="nextMonthFull" type="button" aria-label="Tháng sau">→</button></div></div><div class="calendar-grid" id="calendarGridFull"></div></div>
+          </section>
+          <div class="summary-grid"><article class="summary-card"><strong>Lễ vinh danh</strong><p>Tạo lịch tổ chức, địa điểm, người phụ trách và liên kết hồ sơ nhận giải.</p></article><article class="summary-card"><strong>Sự kiện & hội thảo</strong><p>Quản lý lịch sự kiện cộng đồng và ngày nhắc việc cho đội ngũ.</p></article><article class="summary-card"><strong>Lịch xuất bản</strong><p>Đặt lịch công bố thành tựu, sản phẩm, media và bài viết đã được duyệt.</p></article></div>
+        </section>
+
+        <section class="page" id="view-records" data-label="Hồ sơ kỷ lục gia">
+          <div class="page-heading"><div><div class="eyebrow">Profiles · 4,000+ ready</div><h1>Hồ sơ kỷ lục gia</h1><p>CRUD hồ sơ, huy hiệu/cúp, timeline thành tựu, giấy chứng nhận, media và trạng thái công khai.</p></div><button class="button primary" type="button" data-open="records">＋ Tạo hồ sơ</button></div>
+          <section class="panel table-panel"><div class="table-toolbar"><input class="input table-search" data-search-kind="records" type="search" placeholder="Tìm tên, thành tựu..." aria-label="Tìm hồ sơ" /><select class="select" data-filter-kind="records" aria-label="Lọc danh mục"><option value="">Tất cả danh mục</option></select><select class="select" data-status-kind="records" aria-label="Lọc trạng thái"><option value="">Mọi trạng thái</option><option value="published">Đã công khai</option><option value="review">Chờ duyệt</option><option value="draft">Bản nháp</option><option value="archived">Đã thu hồi</option></select><span class="toolbar-spacer"></span><button class="button small" type="button" data-toast="Xuất dữ liệu sẽ dùng API khi được tích hợp.">↓ Xuất danh sách</button></div><div class="table-meta">Danh sách hồ sơ · phân trang 25 / 50 / 100 · thao tác hiện tại chỉ là bản xem trước trong bộ nhớ phiên.</div><div class="table-wrap" id="recordsTable"></div><div class="pagination"><span id="recordsPagination">0 hồ sơ · chưa kết nối kho dữ liệu</span><div class="pagination-controls"><label>Hiển thị <select class="select" style="min-height:27px" aria-label="Số dòng mỗi trang"><option>25</option><option>50</option><option>100</option></select></label><button class="button small" disabled>Trước</button><button class="button small" disabled>Sau</button></div></div></section>
+        </section>
+
+        <section class="page" id="view-approvals" data-label="Yêu cầu duyệt">
+          <div class="page-heading"><div><div class="eyebrow">Review queue</div><h1>Yêu cầu cần phê duyệt</h1><p>Kiểm duyệt yêu cầu cập nhật hồ sơ từ chủ tài khoản, nội dung sản phẩm, media và thay đổi danh mục.</p></div><button class="button" type="button" data-toast="Hàng đợi duyệt sẽ được đồng bộ từ GZV Suite.">⚙ Quy tắc duyệt</button></div>
+          <section class="panel table-panel"><div class="table-toolbar"><input class="input table-search" data-search-kind="approvals" type="search" placeholder="Tìm yêu cầu..." aria-label="Tìm yêu cầu duyệt" /><select class="select"><option>Tất cả loại yêu cầu</option><option>Chỉnh sửa hồ sơ</option><option>Sản phẩm mới</option><option>Tài khoản mới</option><option>Media</option></select></div><div class="table-meta">Mỗi yêu cầu cần lưu người gửi, phiên bản trước/sau, người duyệt, thời gian và lý do.</div><div class="table-wrap" id="approvalsTable"></div></section>
+          <div class="summary-grid"><article class="summary-card"><strong>Quy trình kiểm duyệt</strong><p>Tiếp nhận → đối chiếu chứng cứ → phê duyệt hoặc yêu cầu bổ sung → lưu nhật ký.</p></article><article class="summary-card"><strong>Không tự công khai</strong><p>Hồ sơ và tệp mới ở trạng thái nháp/chờ duyệt cho đến khi người có quyền xác nhận.</p></article><article class="summary-card"><strong>Lưu vết thay đổi</strong><p>Thiết kế giao diện sẵn sàng cho version history và audit log của backend.</p></article></div>
+        </section>
+
+        <section class="page" id="view-accounts" data-label="Tài khoản & phân quyền">
+          <div class="page-heading"><div><div class="eyebrow">Accounts · access control</div><h1>Tài khoản & phân quyền</h1><p>Thiết kế danh sách phân trang cho quy mô 4.000+; duyệt đăng ký, khóa/mở tài khoản và gán quyền.</p></div><button class="button primary" type="button" data-open="accounts">＋ Mời / tạo tài khoản</button></div>
+          <div class="kpi-grid" style="margin-bottom:13px"><article class="kpi"><div class="kpi-top"><span>Đang hoạt động</span><span class="kpi-icon">♙</span></div><div class="kpi-value" id="accountActive">0</div><div class="kpi-note">Trong phiên preview</div></article><article class="kpi"><div class="kpi-top"><span>Chờ duyệt</span><span class="kpi-icon">◷</span></div><div class="kpi-value" id="accountPending">0</div><div class="kpi-note">Không gồm dữ liệu thật</div></article><article class="kpi"><div class="kpi-top"><span>Vai trò</span><span class="kpi-icon">⚿</span></div><div class="kpi-value">05</div><div class="kpi-note">Phân quyền đề xuất</div></article><article class="kpi"><div class="kpi-top"><span>Quy mô thiết kế</span><span class="kpi-icon">◎</span></div><div class="kpi-value">4K+</div><div class="kpi-note">Cần server-side pagination</div></article></div>
+          <section class="panel table-panel"><div class="table-toolbar"><input class="input table-search" data-search-kind="accounts" type="search" placeholder="Tìm tên hoặc email..." aria-label="Tìm tài khoản" /><select class="select" data-role-filter><option value="">Tất cả vai trò</option><option>Super Admin</option><option>Quản trị viên</option><option>Biên tập viên</option><option>Người xác minh</option><option>Chủ sở hữu hồ sơ</option></select><select class="select" data-status-kind="accounts" aria-label="Lọc trạng thái"><option value="">Mọi trạng thái</option><option value="approved">Đã duyệt</option><option value="pending">Chờ duyệt</option><option value="suspended">Đã khóa</option></select></div><div class="table-meta">Không lưu mật khẩu hoặc giấy tờ nhạy cảm trong giao diện; xác thực và quyền truy cập phải do hệ thống lõi kiểm soát.</div><div class="table-wrap" id="accountsTable"></div><div class="pagination"><span id="accountsPagination">0 tài khoản · chưa kết nối danh bạ tài khoản</span><div class="pagination-controls"><label>Hiển thị <select class="select" style="min-height:27px" aria-label="Số tài khoản mỗi trang"><option>25</option><option>50</option><option>100</option></select></label><button class="button small" disabled>Trước</button><button class="button small" disabled>Sau</button></div></div></section>
+        </section>
+
+        <section class="page" id="view-products" data-label="Sản phẩm">
+          <div class="page-heading"><div><div class="eyebrow">Store & inventory</div><h1>Quản trị sản phẩm</h1><p>Tạo và chỉnh sửa sản phẩm, liên kết chủ sở hữu, duyệt nội dung, xuất bản hoặc thu hồi.</p></div><button class="button primary" type="button" data-open="products">＋ Tạo sản phẩm</button></div>
+          <section class="panel table-panel" style="margin-bottom:13px"><div class="panel-head"><div><h2>Danh mục sản phẩm</h2><p class="table-meta">Tách biệt với danh mục hồ sơ; sản phẩm chỉ chọn từ taxonomy thương mại này.</p></div><button class="button small" type="button" data-open="productCategories">＋ Thêm danh mục</button></div><div class="table-wrap" id="productCategoriesTable"></div></section>
+          <section class="panel table-panel"><div class="table-toolbar"><input class="input table-search" data-search-kind="products" type="search" placeholder="Tìm tên sản phẩm..." aria-label="Tìm sản phẩm" /><select class="select" data-filter-kind="products"><option value="">Tất cả danh mục</option></select><select class="select" data-status-kind="products"><option value="">Mọi trạng thái</option><option value="published">Đang bán</option><option value="review">Chờ duyệt</option><option value="draft">Bản nháp</option><option value="archived">Đã thu hồi</option></select><span class="toolbar-spacer"></span><button class="button small" type="button" data-toast="Bộ lọc sản phẩm đã sẵn sàng để nối API.">⌘ Bộ lọc</button></div><div class="table-meta">Giá, tồn kho, ảnh, chủ sở hữu và trạng thái kiểm duyệt.</div><div class="table-wrap" id="productsTable"></div></section>
+        </section>
+
+        <section class="page" id="view-categories" data-label="Danh mục">
+          <div class="page-heading"><div><div class="eyebrow">Taxonomy & collections</div><h1>Danh mục cộng đồng</h1><p>Quản lý nhóm thành viên và danh mục thương mại theo cấu trúc phân cấp.</p></div><button class="button primary" type="button" data-open="categories">＋ Thêm danh mục</button></div>
+          <section class="panel table-panel"><div class="table-meta">5 danh mục khởi tạo theo cấu trúc đã gửi. Dữ liệu sẽ được lưu vào taxonomy service sau tích hợp.</div><div class="table-wrap" id="categoriesTable"></div></section>
+          <div class="summary-grid"><article class="summary-card"><strong>Danh mục hồ sơ</strong><p>Lãnh đạo cấp cao · Hội đồng sáng lập · Hội đồng xác lập · Hội đồng phát triển · Tri ân và tưởng niệm.</p></article><article class="summary-card"><strong>Danh mục thương mại</strong><p>Độc lập với nhóm hồ sơ; sản phẩm có thể được gán nhiều danh mục.</p></article><article class="summary-card"><strong>Quan hệ phân cấp</strong><p>Sẵn sàng cho nhóm cha/con, thứ tự hiển thị và bộ lọc đa danh mục.</p></article></div>
+        </section>
+
+        <section class="page" id="view-media" data-label="Kho nội dung & dung lượng">
+          <div class="page-heading"><div><div class="eyebrow">Media library · storage</div><h1>Kho nội dung & dung lượng</h1><p>Quản lý ảnh chân dung, cúp, giấy chứng nhận, tài liệu và media đã duyệt.</p></div><button class="button primary" id="chooseMediaFiles" type="button">＋ Chọn tệp demo</button><input id="mediaFilePicker" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx" hidden /></div>
+          <div class="usage-layout">
+            <section class="panel usage-value"><div class="eyebrow">Ước lượng trình duyệt</div><strong id="storageTotal">0 MB</strong><p>Chỉ tổng hợp dung lượng file đã chọn trong phiên preview. Chưa phải dung lượng server, quota hay bộ nhớ GZV Suite.</p><div class="storage-track" style="height:7px;margin-top:18px"><i id="storageBar"></i></div></section>
+            <section class="panel usage-bars"><div><div class="usage-bar-label"><span>Ảnh & ảnh đại diện</span><span id="mediaImageSize">0 MB</span></div><div class="usage-bar"><i id="mediaImageBar"></i></div></div><div><div class="usage-bar-label"><span>Chứng nhận & tài liệu</span><span id="mediaDocSize">0 MB</span></div><div class="usage-bar"><i id="mediaDocBar"></i></div></div><div><div class="usage-bar-label"><span>Video & audio</span><span id="mediaVideoSize">0 MB</span></div><div class="usage-bar"><i id="mediaVideoBar"></i></div></div></section>
+          </div>
+          <section class="panel table-panel" style="margin-top:14px"><div class="panel-head"><h2>Tệp trong phiên preview</h2><span id="mediaCount">0 tệp</span></div><div class="table-wrap" id="mediaTable"></div></section>
+        </section>
+
+        <section class="page" id="view-website" data-label="Quản trị website">
+          <div class="page-heading"><div><div class="eyebrow">Site content management</div><h1>Quản trị website</h1><p>Khung quản lý các trang công khai; bản preview chưa xuất bản hoặc cập nhật nội dung thật.</p></div><a class="button" href="../index.html">Xem trang chủ ↗</a></div>
+          <div class="page-cards">
+            <article class="page-card"><div class="page-symbol">⌂</div><h3>Trang chủ · Danh bạ</h3><p>Hero, bộ lọc 5 nhóm, hồ sơ nổi bật, timeline và danh sách đã duyệt.</p><a class="button small" href="../index.html">Mở bản preview ↗</a></article>
+            <article class="page-card"><div class="page-symbol">◇</div><h3>GAB Trading</h3><p>Cửa hàng, danh mục tác phẩm, gói hợp tác và liên kết hồ sơ GAB.</p><a class="button small" href="../trading.html">Mở trang bán hàng ↗</a></article>
+            <article class="page-card"><div class="page-symbol">◉</div><h3>Phòng tranh 3D</h3><p>Không gian triển lãm 3D độc lập với trang danh bạ.</p><a class="button small" href="../showroom-viet-tien.html">Mở showroom ↗</a></article>
+            <article class="page-card"><div class="page-symbol">✦</div><h3>Thành tựu & timeline</h3><p>Cúp, logo, mốc năm, đơn vị xác lập và tệp minh chứng.</p><button class="button small" type="button" data-toast="Khu vực nội dung đã thiết kế; dữ liệu sẽ nối CMS API.">Cấu hình giao diện</button></article>
+            <article class="page-card"><div class="page-symbol">▧</div><h3>SEO & chia sẻ</h3><p>Tiêu đề, mô tả, ảnh chia sẻ, canonical và dữ liệu có cấu trúc.</p><button class="button small" type="button" data-toast="SEO editor sẽ lưu qua website CMS khi tích hợp.">Chỉnh metadata</button></article>
+            <article class="page-card"><div class="page-symbol">◷</div><h3>Lịch xuất bản</h3><p>Đặt lịch nội dung, bài viết và trang sự kiện sau khi duyệt.</p><button class="button small" type="button" data-open="schedule">Tạo lịch</button></article>
+          </div>
+        </section>
+
+        <section class="page" id="view-roles" data-label="Vai trò & quyền hạn">
+          <div class="page-heading"><div><div class="eyebrow">Access policy blueprint</div><h1>Vai trò & quyền hạn</h1><p>Bảng phân quyền đề xuất để đội GZV Suite ánh xạ sang policy/service thực tế.</p></div><button class="button" type="button" data-toast="Ma trận quyền là bản thiết kế UI, chưa có enforcement.">Xuất ma trận quyền</button></div>
+          <section class="panel table-panel"><div class="table-wrap"><table class="roles-table"><thead><tr><th>Vai trò</th><th>Hồ sơ</th><th>Tài khoản</th><th>Sản phẩm</th><th>Duyệt</th><th>Cấu hình</th></tr></thead><tbody><tr><td>Super Admin</td><td>Toàn quyền</td><td>Toàn quyền</td><td>Toàn quyền</td><td>Toàn quyền</td><td>Toàn quyền</td></tr><tr><td>Quản trị viên</td><td>CRUD</td><td>Quản lý theo phạm vi</td><td>CRUD</td><td>Phê duyệt</td><td>Hạn chế</td></tr><tr><td>Biên tập viên</td><td>Soạn thảo</td><td>Không</td><td>Soạn thảo</td><td>Gửi duyệt</td><td>Không</td></tr><tr><td>Người xác minh</td><td>Xem chứng cứ</td><td>Không</td><td>Xem</td><td>Xác minh record</td><td>Không</td></tr><tr><td>Chủ sở hữu hồ sơ</td><td>Gửi yêu cầu</td><td>Hồ sơ của mình</td><td>Gửi sản phẩm</td><td>Theo dõi</td><td>Không</td></tr></tbody></table></div></section>
+          <div class="preview-banner" style="margin-top:13px"><span><strong>LƯU Ý BẢO MẬT</strong> &nbsp; Đây chỉ là ma trận trải nghiệm. Backend phải kiểm tra quyền ở từng endpoint và từng bản ghi; ẩn nút trên trình duyệt không thay thế authorization.</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="entityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><h2 id="modalTitle">Tạo mới</h2><button class="modal-close" id="modalClose" type="button" aria-label="Đóng">×</button></div>
+      <div class="modal-body"><form id="entityForm"><div class="form-grid" id="formFields"></div><div class="modal-foot"><small>Preview only · không gửi dữ liệu lên server</small><div class="modal-foot-actions"><button class="button" id="modalCancel" type="button">Hủy</button><button class="button primary" type="submit">Lưu bản xem trước</button></div></div></form></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const categories = [
+        "Lãnh đạo cấp cao",
+        "Hội đồng sáng lập",
+        "Hội đồng xác lập",
+        "Hội đồng phát triển",
+        "Tri ân và tưởng niệm"
+      ];
+      const labels = {
+        dashboard: "Tổng quan", schedule: "Lịch trình", records: "Hồ sơ kỷ lục gia",
+        approvals: "Yêu cầu duyệt", accounts: "Tài khoản & phân quyền", products: "Sản phẩm",
+        categories: "Danh mục", media: "Kho nội dung & dung lượng", website: "Quản trị website",
+        roles: "Vai trò & quyền hạn"
+      };
+      const state = { records: [], accounts: [], products: [], categories: categories.map((name,index) => ({ id: "cat-" + index, name, order: index + 1, description: "Danh mục khởi tạo theo yêu cầu." })), productCategories: ["Chân dung ngược kính","Trừu tượng kỷ lục","Tranh phong cảnh & Hoa","GAB Gift & Bản quyền"].map((name,index) => ({ id: "product-cat-" + index, name, order: index + 1, description: "Danh mục từ catalog GAB Trading." })), events: [], approvals: [], files: [] };
+      const views = Object.keys(labels);
+      let activeForm = "";
+      let editingId = null;
+      let toastTimer;
+      let visibleMonth = new Date();
+      const toastElement = document.getElementById("toast");
+
+      const forms = {
+        records: { title: "Hồ sơ kỷ lục gia", fields: [
+          ["name","Họ và tên","text",true],["category","Danh mục","select",true],
+          ["recordTitle","Tên thành tựu / kỷ lục","text",true],["awardedAt","Ngày xác lập","date",false],
+          ["location","Địa phương / đơn vị","text",false],["visibility","Trạng thái hiển thị","visibility",true],
+          ["summary","Câu chuyện thành tựu","textarea",false],["awards","Danh hiệu & mốc thành tựu (mỗi dòng một mục)","textarea",false],
+          ["evidence","Ảnh bằng khen, cúp hoặc giấy chứng nhận gắn với hồ sơ","file",false]
+        ] },
+        accounts: { title: "Tài khoản & phân quyền", fields: [
+          ["name","Họ và tên","text",true],["email","Email công việc","email",true],
+          ["role","Vai trò","role",true],["status","Trạng thái tài khoản","accountStatus",true],
+          ["profile","Hồ sơ liên kết (nếu có)","text",false]
+        ] },
+        products: { title: "Sản phẩm", fields: [
+          ["name","Tên sản phẩm","text",true],["category","Danh mục sản phẩm","productCategory",true],
+          ["price","Giá tham khảo (VND)","number",false],["status","Trạng thái","productStatus",true],
+          ["owner","Chủ sở hữu / đơn vị","text",false],["productImage","Ảnh sản phẩm","file",false],
+          ["description","Mô tả","textarea",false]
+        ] },
+        schedule: { title: "Lịch trình & sự kiện", fields: [
+          ["name","Tên sự kiện","text",true],["date","Ngày diễn ra","date",true],
+          ["type","Loại sự kiện","eventType",true],["location","Địa điểm / hình thức","text",false],
+          ["details","Ghi chú","textarea",false]
+        ] },
+        categories: { title: "Danh mục", fields: [
+          ["name","Tên danh mục","text",true],["order","Thứ tự hiển thị","number",true],
+          ["description","Mô tả ngắn","textarea",false]
+        ] },
+        productCategories: { title: "Danh mục sản phẩm", fields: [
+          ["name","Tên danh mục sản phẩm","text",true],["order","Thứ tự hiển thị","number",true],
+          ["description","Mô tả ngắn","textarea",false]
+        ] }
+      };
+      const schemas = {
+        records: { headers: ["Hồ sơ","Danh mục","Kỷ lục / thành tựu","Bằng khen & mốc","Ngày ghi nhận","Trạng thái","Thao tác"], empty: "Chưa có hồ sơ trong phiên preview", detail: "Mỗi hồ sơ có danh sách thành tựu và các tệp minh chứng được liên kết riêng." },
+        accounts: { headers: ["Tài khoản","Email","Vai trò","Hồ sơ liên kết","Trạng thái","Thao tác"], empty: "Chưa có tài khoản trong phiên preview", detail: "Danh sách thật và trạng thái duyệt sẽ được đồng bộ từ hệ thống lõi." },
+        products: { headers: ["Sản phẩm","Danh mục","Giá tham khảo","Chủ sở hữu","Trạng thái","Thao tác"], empty: "Chưa có sản phẩm trong phiên preview", detail: "Sản phẩm mới sẽ ở trạng thái nháp/chờ duyệt; chưa thể xuất bản thật." },
+        categories: { headers: ["Danh mục","Thứ tự","Mô tả","Hồ sơ liên kết","Thao tác"], empty: "Chưa có danh mục", detail: "Danh mục khởi tạo theo các nhóm trong ảnh tham chiếu." },
+        productCategories: { headers: ["Danh mục sản phẩm","Thứ tự","Mô tả","Sản phẩm liên kết","Thao tác"], empty: "Chưa có danh mục sản phẩm", detail: "Tạo danh mục thương mại để gắn cho từng sản phẩm." },
+        approvals: { headers: ["Loại yêu cầu","Người gửi","Đối tượng","Ngày gửi","Trạng thái","Thao tác"], empty: "Không có yêu cầu mới trong phiên preview", detail: "Hàng đợi sẽ hiển thị yêu cầu cập nhật hồ sơ, tài khoản và sản phẩm khi kết nối API." },
+        media: { headers: ["Tệp","Loại","Dung lượng","Nguồn","Hồ sơ liên kết","Trạng thái"], empty: "Chưa chọn tệp nào", detail: "Tệp chọn trong bản preview chỉ được ghi nhận tên và kích thước trong bộ nhớ phiên." }
+      };
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[char]));
+      }
+      function notify(message) {
+        toastElement.textContent = message;
+        toastElement.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastElement.classList.remove("show"), 2800);
+      }
+      function setView(view) {
+        if (!labels[view]) return;
+        document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.id === "view-" + view));
+        document.querySelectorAll(".nav-item[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
+        document.getElementById("crumbLabel").textContent = labels[view];
+        document.getElementById("sidebar").classList.remove("open");
+        history.replaceState(null, "", "#" + view);
+        if (view === "dashboard" || view === "schedule") renderCalendar();
+        if (view === "dashboard") drawChart();
+      }
+      function statusBadge(status) {
+        const values = { published:"Đã công khai",approved:"Đã duyệt",pending:"Chờ duyệt",review:"Chờ duyệt",draft:"Bản nháp",archived:"Đã thu hồi",suspended:"Đã khóa" };
+        return `<span class="status ${escapeHtml(status || "draft")}">${escapeHtml(values[status] || status || "Bản nháp")}</span>`;
+      }
+      function emptyTable(schema) {
+        return `<div class="empty-table"><div class="empty-symbol">✦</div><strong>${escapeHtml(schema.empty)}</strong><span>${escapeHtml(schema.detail)}</span></div>`;
+      }
+      function actionButtons(kind,id) {
+        return `<div class="row-actions"><button class="button small" type="button" data-edit-kind="${escapeHtml(kind)}" data-id="${escapeHtml(id)}">Sửa</button><button class="button small danger" type="button" data-delete-kind="${escapeHtml(kind)}" data-id="${escapeHtml(id)}">Gỡ</button></div>`;
+      }
+      function renderTable(kind) {
+        const target = document.getElementById(kind + "Table");
+        if (!target) return;
+        const schema = schemas[kind];
+        let rows = kind === "media" ? state.files : state[kind] || [];
+        const search = document.querySelector(`[data-search-kind="${kind}"]`);
+        const query = search ? search.value.trim().toLocaleLowerCase("vi") : "";
+        const categoryFilter = document.querySelector(`[data-filter-kind="${kind}"]`);
+        const statusFilter = document.querySelector(`[data-status-kind="${kind}"]`);
+        const roleFilter = document.querySelector("[data-role-filter]");
+        if (query) rows = rows.filter(row => Object.values(row).some(value => String(value).toLocaleLowerCase("vi").includes(query)));
+        if (categoryFilter && categoryFilter.value) rows = rows.filter(row => row.category === categoryFilter.value);
+        if (statusFilter && statusFilter.value) rows = rows.filter(row => row.status === statusFilter.value);
+        if (kind === "accounts" && roleFilter && roleFilter.value) rows = rows.filter(row => row.role === roleFilter.value);
+        if (!rows.length) { target.innerHTML = emptyTable(schema); updateCounts(); return; }
+        const body = rows.map(row => {
+          if (kind === "records") { const awardCount=(row.awards||"").split(/\r?\n/).filter(item=>item.trim()).length;const evidenceCount=state.files.filter(file=>file.relatedTo===row.id).length;return `<tr><td><div class="person-cell"><span class="mini-avatar">${escapeHtml(row.name.slice(0,1).toUpperCase())}</span><span><strong>${escapeHtml(row.name)}</strong><small>${escapeHtml(row.location || "Chưa bổ sung địa phương")}</small></span></div></td><td>${escapeHtml(row.category)}</td><td>${escapeHtml(row.recordTitle)}</td><td>${awardCount} mốc · ${evidenceCount} tệp</td><td>${escapeHtml(row.awardedAt || "—")}</td><td>${statusBadge(row.status)}</td><td>${actionButtons(kind,row.id)}</td></tr>`; }
+          if (kind === "accounts") return `<tr><td><div class="person-cell"><span class="mini-avatar">${escapeHtml(row.name.slice(0,1).toUpperCase())}</span><strong>${escapeHtml(row.name)}</strong></div></td><td>${escapeHtml(row.email)}</td><td>${escapeHtml(row.role)}</td><td>${escapeHtml(row.profile || "—")}</td><td>${statusBadge(row.status)}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
+          if (kind === "products") return `<tr><td><div class="person-cell"><span class="mini-avatar">◇</span><strong>${escapeHtml(row.name)}</strong></div></td><td>${escapeHtml(row.category)}</td><td>${row.price ? escapeHtml(new Intl.NumberFormat("vi-VN").format(Number(row.price))) + " ₫" : "—"}</td><td>${escapeHtml(row.owner || "—")}</td><td>${statusBadge(row.status)}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
+          if (kind === "categories") return `<tr><td><strong>${escapeHtml(row.name)}</strong></td><td>${escapeHtml(row.order)}</td><td>${escapeHtml(row.description || "—")}</td><td>${state.records.filter(record => record.category === row.name).length}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
+          if (kind === "productCategories") return `<tr><td><strong>${escapeHtml(row.name)}</strong></td><td>${escapeHtml(row.order)}</td><td>${escapeHtml(row.description || "—")}</td><td>${state.products.filter(product => product.category === row.name).length}</td><td>${actionButtons(kind,row.id)}</td></tr>`;
+          if (kind === "approvals") return `<tr><td>${escapeHtml(row.type)}</td><td>${escapeHtml(row.sender)}</td><td>${escapeHtml(row.subject)}</td><td>${escapeHtml(row.date)}</td><td>${statusBadge(row.status)}</td><td><div class="row-actions"><button class="button small" type="button" data-approve-id="${escapeHtml(row.id)}">Duyệt</button><button class="button small danger" type="button" data-reject-id="${escapeHtml(row.id)}">Từ chối</button></div></td></tr>`;
+          if (kind === "media") return `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.type)}</td><td>${formatBytes(row.size)}</td><td>${escapeHtml(row.source || "Phiên UI")}</td><td>${escapeHtml(row.relatedName || "—")}</td><td>${statusBadge("draft")}</td></tr>`;
+          return "";
+        }).join("");
+        target.innerHTML = `<table><thead><tr>${schema.headers.map(header => `<th>${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+        updateCounts();
+      }
+      function populateFilters() {
+        document.querySelectorAll('[data-filter-kind="records"],[data-filter-kind="products"]').forEach(select => {
+          const label = select.options[0].textContent;
+          const options = select.dataset.filterKind === "products" ? state.productCategories : state.categories;
+          select.innerHTML = `<option value="">${escapeHtml(label)}</option>` + options.map(category => `<option value="${escapeHtml(category.name)}">${escapeHtml(category.name)}</option>`).join("");
+        });
+      }
+      function formatBytes(bytes) {
+        if (!bytes) return "0 MB";
+        const mb = bytes / 1024 / 1024;
+        return mb < 1 ? `${Math.max(1,Math.round(bytes / 1024))} KB` : `${mb.toFixed(2)} MB`;
+      }
+      function renderMedia() {
+        renderTable("media");
+        const total = state.files.reduce((sum,file) => sum + file.size,0);
+        const image = state.files.filter(file => file.type.startsWith("image/")).reduce((sum,file) => sum + file.size,0);
+        const video = state.files.filter(file => file.type.startsWith("video/") || file.type.startsWith("audio/")).reduce((sum,file) => sum + file.size,0);
+        const docs = Math.max(0,total-image-video);
+        document.getElementById("storageTotal").textContent = formatBytes(total);
+        document.getElementById("sideStorage").textContent = formatBytes(total);
+        document.getElementById("sideStorageBar").style.width = Math.min(100,total/(100*1024*1024)*100) + "%";
+        document.getElementById("mediaImageSize").textContent = formatBytes(image);
+        document.getElementById("mediaDocSize").textContent = formatBytes(docs);
+        document.getElementById("mediaVideoSize").textContent = formatBytes(video);
+        document.getElementById("mediaImageBar").style.width = total ? image/total*100 + "%" : "0";
+        document.getElementById("mediaDocBar").style.width = total ? docs/total*100 + "%" : "0";
+        document.getElementById("mediaVideoBar").style.width = total ? video/total*100 + "%" : "0";
+        document.getElementById("mediaCount").textContent = `${state.files.length} tệp trong phiên`;
+      }
+      function updateCounts() {
+        document.getElementById("kpiRecords").textContent = state.records.filter(row => row.status === "published").length;
+        document.getElementById("kpiPending").textContent = state.approvals.length;
+        document.getElementById("kpiAccounts").textContent = state.accounts.length;
+        document.getElementById("kpiProducts").textContent = state.products.length;
+        document.getElementById("accountActive").textContent = state.accounts.filter(row => row.status === "approved").length;
+        document.getElementById("accountPending").textContent = state.accounts.filter(row => row.status === "pending").length;
+        document.getElementById("approvalCount").textContent = String(document.getElementById("kpiPending").textContent);
+        document.getElementById("recordsPagination").textContent = `${state.records.length} hồ sơ trong phiên · server pagination sẽ do GZV Suite xử lý`;
+        document.getElementById("accountsPagination").textContent = `${state.accounts.length} tài khoản trong phiên · chưa kết nối danh bạ tài khoản`;
+        const notifications = [];
+        state.events.forEach(event => notifications.push({title:"Lịch mới trong phiên UI",description:event.name,date:event.date}));
+        state.approvals.forEach(approval => notifications.push({title:`${approval.type} · chờ duyệt`,description:approval.subject,date:approval.date}));
+        document.getElementById("notificationCount").textContent = `${notifications.length} sự kiện`;
+        document.getElementById("notificationList").innerHTML = notifications.length ? notifications.slice(0,4).map(item => `<div class="notification-item"><i class="notification-bullet"></i><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></div><time>${escapeHtml(item.date)}</time></div>`).join("") : `<div class="empty-note">Chưa có hoạt động nào trong phiên UI.<br />Khi kết nối hệ thống, yêu cầu mới và thay đổi sẽ hiển thị tại đây.</div>`;
+        document.getElementById("eventSummary").textContent = state.events.length ? `${state.events.length} lịch trong bộ nhớ phiên` : "Chưa có lịch trong phiên UI";
+      }
+      function renderAll() {
+        populateFilters();
+        ["records","accounts","products","categories","productCategories","approvals"].forEach(renderTable);
+        renderMedia();
+        updateCounts();
+        renderCalendar();
+      }
+      function renderCalendar() {
+        const monthText = new Intl.DateTimeFormat("vi-VN",{month:"long",year:"numeric"}).format(visibleMonth);
+        ["calendarMonth","calendarMonthFull"].forEach(id => { const element=document.getElementById(id); if(element) element.textContent=monthText; });
+        const first = new Date(visibleMonth.getFullYear(),visibleMonth.getMonth(),1);
+        const startOffset = (first.getDay()+6)%7;
+        const daysInMonth = new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,0).getDate();
+        const daysPreviousMonth = new Date(visibleMonth.getFullYear(),visibleMonth.getMonth(),0).getDate();
+        const today = new Date();
+        const labelsDays = ["T2","T3","T4","T5","T6","T7","CN"];
+        const cells = labelsDays.map(day => `<div class="calendar-day-label">${day}</div>`);
+        for(let cell=0;cell<42;cell++) {
+          let day, muted=false, date;
+          if(cell<startOffset){day=daysPreviousMonth-startOffset+cell+1;muted=true;date=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()-1,day);}
+          else if(cell>=startOffset+daysInMonth){day=cell-startOffset-daysInMonth+1;muted=true;date=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,day);}
+          else {day=cell-startOffset+1;date=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth(),day);}
+          const dateKey=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+          const dayEvents=state.events.filter(event=>event.date===dateKey);
+          const isToday=date.toDateString()===today.toDateString();
+          cells.push(`<div class="calendar-day ${muted?"muted":""} ${isToday?"today":""}" aria-label="${date.toLocaleDateString("vi-VN")}">${day}${dayEvents.slice(0,1).map(event=>`<div class="calendar-event-mini" title="${escapeHtml(event.name)}">${escapeHtml(event.name)}</div>`).join("")}${dayEvents.length>1?`<i class="event-dot" title="${dayEvents.length-1} sự kiện khác"></i>`:""}</div>`);
+        }
+        ["calendarGrid","calendarGridFull"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=cells.join("");});
+      }
+      function drawChart() {
+        const canvas=document.getElementById("growthChart");
+        if(!canvas||!canvas.getContext)return;
+        const rect=canvas.getBoundingClientRect();
+        const ratio=window.devicePixelRatio||1;
+        canvas.width=Math.max(1,rect.width*ratio);canvas.height=Math.max(1,rect.height*ratio);
+        const ctx=canvas.getContext("2d");ctx.scale(ratio,ratio);
+        const w=rect.width,h=rect.height,pad={l:34,r:12,t:13,b:26};
+        ctx.clearRect(0,0,w,h);
+        ctx.font="9px DM Sans, sans-serif";ctx.fillStyle="#77869b";ctx.strokeStyle="rgba(169,190,219,.1)";ctx.lineWidth=1;
+        for(let i=0;i<5;i++){const y=pad.t+i*(h-pad.t-pad.b)/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(100-i*25),3,y+3);}
+        const months=["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"];
+        const series=[[18,24,21,34,39,43,51,48,61,64,76,82],[8,12,15,13,22,25,30,36,33,45,48,58]];
+        series.forEach((values,index)=>{
+          ctx.beginPath();
+          values.forEach((value,i)=>{const x=pad.l+i*(w-pad.l-pad.r)/(values.length-1);const y=pad.t+(100-value)*(h-pad.t-pad.b)/100;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+          ctx.strokeStyle=index?"rgba(121,180,255,.46)":"rgba(215,188,131,.8)";ctx.lineWidth=2;ctx.stroke();
+          values.forEach((value,i)=>{const x=pad.l+i*(w-pad.l-pad.r)/(values.length-1);const y=pad.t+(100-value)*(h-pad.t-pad.b)/100;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fillStyle=index?"#79b4ff":"#d7bc83";ctx.fill();});
+        });
+        months.forEach((month,i)=>{const x=pad.l+i*(w-pad.l-pad.r)/(months.length-1);ctx.fillStyle="#77869b";ctx.fillText(month,x-7,h-7);});
+      }
+      function renderField(field, currentValue) {
+        const [name,label,type,required] = field;
+        const value = currentValue == null ? "" : currentValue;
+        if(type==="textarea") return `<div class="form-field full"><label for="field-${name}">${label}</label><textarea class="textarea" id="field-${name}" name="${name}" placeholder="Nhập ${escapeHtml(label.toLocaleLowerCase("vi"))}...">${escapeHtml(value)}</textarea></div>`;
+        if(type==="file") return `<div class="form-field full"><label for="field-${name}">${label}</label><div class="upload-box"><input id="field-${name}" name="${name}" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx" /><small>Chọn tệp để xem trước tên và dung lượng. Bản này không upload lên máy chủ.</small></div></div>`;
+        let control;
+        if(type==="select") control=`<select class="select" id="field-${name}" name="${name}" ${required?"required":""}>${state.categories.map(category=>`<option ${value===category.name?"selected":""}>${escapeHtml(category.name)}</option>`).join("")}</select>`;
+        else if(type==="productCategory") control=`<select class="select" id="field-${name}" name="${name}" ${required?"required":""}>${state.productCategories.map(category=>`<option ${value===category.name?"selected":""}>${escapeHtml(category.name)}</option>`).join("")}</select>`;
+        else if(type==="visibility") { const opts=[["draft","Lưu bản nháp"],["review","Công khai sau duyệt"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
+        else if(type==="role") { const opts=["Super Admin","Quản trị viên","Biên tập viên","Người xác minh","Chủ sở hữu hồ sơ"];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(option=>`<option ${value===option?"selected":""}>${option}</option>`).join("")}</select>`; }
+        else if(type==="accountStatus") { const opts=[["pending","Chờ duyệt"],["approved","Đã duyệt"],["suspended","Khóa tài khoản"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
+        else if(type==="productStatus") { const opts=[["draft","Bản nháp"],["review","Chờ duyệt"],["published","Đang bán"],["archived","Thu hồi"]];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(([key,label])=>`<option value="${key}" ${value===key?"selected":""}>${label}</option>`).join("")}</select>`; }
+        else if(type==="eventType") { const opts=["Lễ vinh danh","Sự kiện","Hội thảo","Hạn duyệt","Lịch xuất bản"];control=`<select class="select" id="field-${name}" name="${name}" required>${opts.map(option=>`<option ${value===option?"selected":""}>${option}</option>`).join("")}</select>`; }
+        else control=`<input class="input" id="field-${name}" name="${name}" type="${type}" value="${escapeHtml(value)}" ${required?"required":""} ${type==="number"&&name==="price"?'min="0"':''} />`;
+        return `<div class="form-field"><label for="field-${name}">${label}${required?" *":""}</label>${control}</div>`;
+      }
+      function openForm(kind,item) {
+        if(kind==="approvals") { notify("Yêu cầu duyệt sẽ lấy từ GZV Suite; hiện chưa có nguồn dữ liệu."); return; }
+        if(!forms[kind]) return;
+        activeForm=kind;editingId=item?item.id:null;
+        const config=forms[kind];
+        document.getElementById("modalTitle").textContent=(item?"Chỉnh sửa · ":"Tạo mới · ")+config.title;
+        document.getElementById("formFields").innerHTML=config.fields.map(field=>renderField(field,item?item[field[0]]:null)).join("");
+        document.getElementById("entityModal").classList.add("open");
+        document.getElementById("formFields").querySelector("input,select,textarea")?.focus();
+      }
+      function closeForm() { document.getElementById("entityModal").classList.remove("open");document.getElementById("entityForm").reset();activeForm="";editingId=null; }
+      function saveForm(event) {
+        event.preventDefault();
+        if(!activeForm)return;
+        const form=document.getElementById("entityForm");
+        const data=Object.fromEntries(new FormData(form).entries());
+        const fileInput=form.querySelector('input[type="file"]');
+        const files=fileInput?Array.from(fileInput.files):[];
+        const collectionKey=activeForm==="schedule"?"events":activeForm;
+        const collection=state[collectionKey];
+        if(activeForm==="records") {
+          data.status=data.visibility==="review"?"review":"draft";
+          delete data.visibility;
+        }
+        if(activeForm==="accounts" && !data.status)data.status="pending";
+        if(activeForm==="categories"||activeForm==="productCategories")data.order=Number(data.order)||collection.length+1;
+        delete data.evidence;
+        delete data.productImage;
+        const previous=editingId?collection.find(item=>item.id===editingId):null;
+        if(previous)Object.assign(previous,data);
+        else collection.unshift({id:activeForm+"-"+Date.now(),...data});
+        const savedItem=previous||collection[0];
+        state.approvals=state.approvals.filter(approval=>approval.entityId!==savedItem.id);
+        const needsApproval=(activeForm==="records"&&savedItem.status==="review")||(activeForm==="products"&&savedItem.status==="review")||(activeForm==="accounts"&&savedItem.status==="pending");
+        if(needsApproval)state.approvals.unshift({
+          id:"approval-"+savedItem.id,entityId:savedItem.id,entityType:activeForm,
+          type:activeForm==="records"?"Hồ sơ kỷ lục gia":activeForm==="products"?"Sản phẩm mới":"Tài khoản mới",
+          sender:"Bản UI preview",subject:savedItem.name||savedItem.recordTitle||"Yêu cầu mới",
+          date:new Intl.DateTimeFormat("sv-SE").format(new Date()),status:"pending"
+        });
+        files.forEach(file=>state.files.unshift({
+          id:"file-"+Date.now()+"-"+Math.random().toString(16).slice(2),name:file.name,type:file.type||"application/octet-stream",size:file.size,
+          relatedTo:activeForm==="records"?savedItem.id:null,relatedName:activeForm==="records"?savedItem.name:null,
+          source:activeForm==="records"?"Minh chứng hồ sơ":activeForm==="products"?"Ảnh sản phẩm":"Phiên UI"
+        }));
+        renderAll();
+        const message=files.length?"Đã thêm dữ liệu preview và ghi nhận file. Chưa upload lên server.":"Đã cập nhật bản xem trước. Dữ liệu sẽ mất khi tải lại trang.";
+        closeForm();notify(message);
+      }
+      function removeItem(kind,id) {
+        if(!Array.isArray(state[kind]))return;
+        if(kind==="productCategories") {
+          const category=state.productCategories.find(item=>item.id===id);
+          if(category&&state.products.some(product=>product.category===category.name)){notify("Chuyển sản phẩm sang danh mục khác trước khi gỡ.");return;}
+        }
+        state[kind]=state[kind].filter(item=>item.id!==id);
+        if(kind==="records")state.files=state.files.filter(file=>file.relatedTo!==id);
+        renderAll();notify("Đã gỡ khỏi danh sách preview của phiên này.");
+      }
+      function resolveApproval(id,approved) {
+        const approval=state.approvals.find(item=>item.id===id);
+        if(!approval)return;
+        const item=(state[approval.entityType]||[]).find(entry=>entry.id===approval.entityId);
+        if(item)item.status=approved?(approval.entityType==="accounts"?"approved":"published"):(approval.entityType==="accounts"?"suspended":"draft");
+        state.approvals=state.approvals.filter(entry=>entry.id!==id);
+        renderAll();
+        notify(approved?"Đã duyệt trong bản preview; chưa cập nhật website thật.":"Đã từ chối trong bản preview; chưa gửi thông báo thật.");
+      }
+      function bindCalendarButtons(previousId,nextId) {
+        document.getElementById(previousId).addEventListener("click",()=>{visibleMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()-1,1);renderCalendar();});
+        document.getElementById(nextId).addEventListener("click",()=>{visibleMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,1);renderCalendar();});
+      }
+
+      document.querySelectorAll(".nav-item[data-view]").forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
+      document.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>openForm(button.dataset.open)));
+      document.querySelectorAll("[data-toast]").forEach(button=>button.addEventListener("click",()=>notify(button.dataset.toast)));
+      document.querySelectorAll("[data-search-kind],[data-filter-kind],[data-status-kind],[data-role-filter]").forEach(control=>control.addEventListener("input",()=>renderTable(control.dataset.searchKind||control.dataset.filterKind||control.dataset.statusKind||"accounts")));
+      document.addEventListener("click",event=>{
+        const edit=event.target.closest("[data-edit-kind]");
+        if(edit){const kind=edit.dataset.editKind;const item=(state[kind]||[]).find(row=>row.id===edit.dataset.id);openForm(kind,item);return;}
+        const remove=event.target.closest("[data-delete-kind]");
+        if(remove){removeItem(remove.dataset.deleteKind,remove.dataset.id);return;}
+        const approve=event.target.closest("[data-approve-id]");
+        if(approve){resolveApproval(approve.dataset.approveId,true);return;}
+        const reject=event.target.closest("[data-reject-id]");
+        if(reject){resolveApproval(reject.dataset.rejectId,false);return;}
+      });
+      document.getElementById("entityForm").addEventListener("submit",saveForm);
+      document.getElementById("chooseMediaFiles").addEventListener("click",()=>document.getElementById("mediaFilePicker").click());
+      document.getElementById("mediaFilePicker").addEventListener("change",event=>{
+        const files=Array.from(event.currentTarget.files);
+        files.forEach(file=>state.files.unshift({id:"file-"+Date.now()+"-"+Math.random().toString(16).slice(2),name:file.name,type:file.type||"application/octet-stream",size:file.size}));
+        renderAll();
+        if(files.length)notify("Đã ghi nhận tệp trong bản preview; chưa upload lên server.");
+        event.currentTarget.value="";
+      });
+      document.getElementById("modalClose").addEventListener("click",closeForm);
+      document.getElementById("modalCancel").addEventListener("click",closeForm);
+      document.getElementById("entityModal").addEventListener("click",event=>{if(event.target.id==="entityModal")closeForm();});
+      document.addEventListener("keydown",event=>{if(event.key==="Escape")closeForm();});
+      document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+      document.getElementById("topNotifications").addEventListener("click",()=>{setView("dashboard");document.querySelector("#view-dashboard .dashboard-grid").scrollIntoView({behavior:"smooth",block:"center"});});
+      bindCalendarButtons("prevMonth","nextMonth");
+      bindCalendarButtons("prevMonthFull","nextMonthFull");
+      window.addEventListener("resize",drawChart);
+      const today=new Date();
+      document.getElementById("todayLabel").textContent=new Intl.DateTimeFormat("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(today);
+      const hash=location.hash.slice(1);
+      renderAll();
+      setView(labels[hash]?hash:"dashboard");
+    })();
+  </script>
+</body>
+</html>
